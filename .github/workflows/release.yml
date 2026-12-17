@@ -1,0 +1,71 @@
+name: Release
+
+# Publishes to PyPI every release published on GitHub (pre-releases included;
+# drafts are not published). PyPI trusts this workflow through OpenID Connect
+# ("trusted publishing"), so no token is stored anywhere.
+#
+# The package version comes from conquest_tools/_version.py, not from the tag:
+# raise it before tagging. The tag must be that version with a leading "v",
+# e.g. v1.0.0, or nothing is uploaded. PyPI never accepts a version twice.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build distributions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version: '3.13'
+      - name: Build and validate wheel and source distribution
+        run: |
+          python -m pip install --upgrade pip build twine
+          python -m build
+          python -m twine check --strict dist/*
+      - name: Check that the tag names the version being built
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version=$(python -c "import runpy; print(runpy.run_path('conquest_tools/_version.py')['__version__'])")
+          echo "tag: $TAG, package version: $version"
+          ls dist
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::The tag $TAG is not v$version, the version in conquest_tools/_version.py"
+            exit 1
+          fi
+          test -f "dist/conquest_tools-$version.tar.gz"
+          test -f "dist/conquest_tools-$version-py3-none-any.whl"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: distributions
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    name: Publish to PyPI
+    needs: build
+    # Only the public repository publishes, never a copy of this file elsewhere.
+    if: github.repository == 'AugustinLu/CONQUEST-Tools'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: pypi
+      url: https://pypi.org/project/conquest-tools/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: distributions
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
