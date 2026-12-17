@@ -1,0 +1,374 @@
+    ________________________________________________________________________
+                                                                            
+                                    CONQUEST                                
+                                                                            
+                Concurrent Order N QUantum Electronic STructure             
+    ________________________________________________________________________
+                                                                            
+     Conquest lead developers:                                              
+      D.R.Bowler (UCL, NIMS), T.Miyazaki (NIMS), A.Nakata (NIMS),           
+      L. Truflandier (U. Bordeaux)                                          
+                                                                            
+     Developers:                                                            
+      M.Arita (NIMS), J.S.Baker (UCL), V.Brazdova (UCL), R.Choudhury (UCL), 
+      S.Y.Mujahed (UCL), J.T.Poulton (UCL), Z.Raza (NIMS), A.Sena (UCL),    
+      U.Terranova (UCL), L.Tong (UCL), A.Torralba (NIMS)                    
+                                                                            
+     Early development:                                                     
+      I.J.Bush (STFC), C.M.Goringe (Keele), E.H.Hernandez (Keele)           
+                                                                            
+     Original inspiration and project oversight:                            
+      M.J.Gillan (Keele, UCL)                                               
+    ________________________________________________________________________
+
+          Reading ion files
+
+          symbol = Si
+          label = Si                  
+          z =     14.00000
+          zval_int, zval =      4.00000
+          mass =      28.0900000000000    
+          self_energy =      0.00000000000000    
+          lmax_basis, n_orbnl =    1   2
+          lmax_projs, n_pjnl =    2   6
+          XC functional code =      101
+          PSEUDO_TM: i, l,n, ekb =   0  1    5.1689652486000002
+          PSEUDO_TM: i, l,n, ekb =   0  2    0.8298826886000000
+          PSEUDO_TM: i, l,n, ekb =   1  1    2.5712822869999998
+          PSEUDO_TM: i, l,n, ekb =   1  2    0.5783069879000000
+          PSEUDO_TM: i, l,n, ekb =   2  1   -2.4273105545000000
+          PSEUDO_TM: i, l,n, ekb =   2  2   -0.4880968052000000
+
+    Simulation cell dimensions:            10.2612 a0 x            10.2612 a0 x            10.2612 a0
+
+    Simulation cell volume:            1080.428647 a0**3
+
+      Atomic coordinates (a0)
+         Atom         X         Y         Z  Species
+            1    0.0000    0.0000    0.0000        1
+            2    2.5653    2.5653    2.5653        1
+            3    0.0000    5.1306    5.1306        1
+            4    2.5653    7.6959    7.6959        1
+            5    5.1306    0.0000    5.1306        1
+            6    7.6959    2.5653    7.6959        1
+            7    5.1306    5.1306    0.0000        1
+            8    7.6959    7.6959    2.5653        1
+          Partitioning method:  1
+          Partitioning using Hilbert curves
+          ---------------------------------
+
+          checking if total number of partitions >= number of procs...           PASS
+          checking if number of occupied partitions >= number of procs...           PASS
+          checking if total N atoms in partitions == N atoms in cell...           PASS
+          checking if total N support fns in partitions == N sf in cell...           PASS
+          checking if atoms are correctly assigned to partitions...           PASS
+
+          Detected system type: bulk
+
+
+    This calculation includes non-local pseudopotentials,
+    with a maximum core radius of      7.12043063
+        Matrix S   has range     14.82175191
+        Matrix L   has range     16.00000000
+        Matrix H   has range     14.82175191
+        Matrix AP  has range     14.53130659
+        Matrix LS  has range     30.82175191
+        Matrix LH  has range     30.82175191
+        Matrix LSL has range     46.82175191
+        Matrix SLS has range     45.64350383
+        Matrix T   has range     14.44000000
+        Matrix TS  has range     29.26175191
+        Matrix TH  has range     29.26175191
+        Matrix TL  has range     30.44000000
+        Matrix PA  has range     14.53130659
+        Matrix LT  has range     16.00000000
+        Matrix SL  has range     30.82175191
+        Matrix TT  has range     14.44000000
+        Matrix HL  has range     30.82175191
+        Matrix X   has range      2.00000000
+        Matrix SX  has range      2.00000000
+
+    This job was run on  2026/10/15 at 19:09 +0900
+    Code was compiled on 2026/09/30 at 17:35 +0900
+    Version comment: Git Branch: develop; tag, hash: v1.6-1-g0fb0a448
+
+    Job title: Si8                                                                             
+    Job to be run: static calculation
+
+    Ground state search:
+      Support functions represented with PAO basis
+      1:1 PAO to SF mapping
+      Non-spin-polarised electrons
+      Solving for the K matrix using order N with LNV
+
+    Integration grid size:     36 x   36 x   36
+    Integration grid blocks:    4 x    4 x    4
+
+    Integration grid spacing:  0.285 a0 x 0.285 a0 x 0.285 a0
+
+    Number of species:  1
+    --------------------------------------------------------
+    |   #  mass (au)  Charge (e)  SF Rad (a0)  NSF  Label  |
+    --------------------------------------------------------
+    |   1     28.085       4.000        7.411    4  Si     |
+    --------------------------------------------------------
+          O(N) tolerance:               0.100E-06
+          O(N) iterations:               50
+    Hamann (ONCVPSP) pseudopotential will be used. 
+
+    The calculation will be performed on     1 process
+
+    Using the default matrix multiplication kernel
+          Density Matrix range  = 16.0000 a0
+
+    The functional used will be GGA PBE96      
+
+
+           radial cut-off to be used is taken to be max PAO cut-off radius for this species:    7.120431
+
+           greatest ang. mom. for making density from PAOs:  1
+    Minimum blocs/proc is      729. Maximum blocs/proc is      729
+    set_atom_dens: In set_atomic_density, electrons :      32.000000000000
+    InvS: starting loop
+    InvS: Iter:   1   omega:      0.94048 deltaomega:      0.94048 R:      0.17144
+    InvS: Iter:   2   omega:      0.89148 deltaomega:     -0.04900 R:      0.16691
+    InvS: Iter:   3   omega:      0.81613 deltaomega:     -0.07535 R:      0.15970
+    InvS: Iter:   4   omega:      0.71937 deltaomega:     -0.09676 R:      0.14993
+    InvS: Iter:   5   omega:      0.61769 deltaomega:     -0.10168 R:      0.13893
+    InvS: Iter:   6   omega:      0.52712 deltaomega:     -0.09057 R:      0.12834
+    InvS: Iter:   7   omega:      0.45417 deltaomega:     -0.07294 R:      0.11913
+    InvS: Iter:   8   omega:      0.38434 deltaomega:     -0.06984 R:      0.10959
+    InvS: Iter:   9   omega:      0.29504 deltaomega:     -0.08930 R:      0.09602
+    InvS: Iter:  10   omega:      0.18464 deltaomega:     -0.11040 R:      0.07596
+    InvS: Iter:  11   omega:      0.08190 deltaomega:     -0.10274 R:      0.05059
+    InvS: Iter:  12   omega:      0.02217 deltaomega:     -0.05974 R:      0.02632
+    InvS: Iter:  13   omega:      0.00856 deltaomega:     -0.01360 R:      0.01636
+    InvS: Iter:  14   omega:      0.01072 deltaomega:      0.00215 R:      0.01830
+    InvS: truncation error reached after  14 iterations
+
+    Screened ion int: energy:     -21.810670549449 Ha
+
+
+    FindDM: tol:    0.0000001000  number of L iterations:    50
+    InitMcW: electrons:       32.00 orbitals:       64.00
+    InitMcW: SX is           31.318433
+    InitMcW: SX/no is         0.978701
+    InitMcW: mubar, lambda for spin = 1 are:        -0.069904        3.485437
+    McWMin: iteration   1 energy for spin 1       -2.996071 Ha mid-point:         0.499115
+    McWMin: iteration   2 energy for spin 1       -3.187793 Ha mid-point:         0.497558
+    McWMin: iteration   3 energy for spin 1       -3.434781 Ha mid-point:         0.493862
+    McWMin: iteration   4 energy for spin 1       -3.718478 Ha mid-point:         0.486873
+    McWMin: iteration   5 energy for spin 1       -3.998357 Ha mid-point:         0.477990
+    McWMin: iteration   6 energy for spin 1       -4.233694 Ha mid-point:         0.473656
+    McWMin: iteration   7 energy for spin 1       -4.403710 Ha mid-point:         0.480231
+    McWMin: iteration   8 energy for spin 1       -4.510659 Ha mid-point:         0.494750
+    McWMin: iteration   9 energy for spin 1       -4.576423 Ha mid-point:         0.504522
+    McWMin: iteration  10 energy for spin 1       -4.625244 Ha mid-point:         0.498611
+    McWMin: iteration  11 energy for spin 1       -4.659852 Ha mid-point:         0.478518
+    McWMin: iteration  12 energy for spin 1       -4.699265 Ha mid-point:         0.463997
+    McWMin: iteration  13 energy for spin 1       -4.746698 Ha mid-point:         0.460706
+    McWMin: iteration  14 energy for spin 1       -4.796450 Ha mid-point:         0.464300
+    McWMin: iteration  15 energy for spin 1       -4.840480 Ha mid-point:         0.467465
+    McWMin: iteration  16 energy for spin 1       -4.873463 Ha mid-point:         0.467709
+    McWMin: iteration  17 energy for spin 1       -4.896990 Ha mid-point:         0.469816
+    McWMin: iteration  18 energy for spin 1       -4.915605 Ha mid-point:         0.476688
+    McWMin: iteration  19 energy for spin 1       -4.932112 Ha mid-point:         0.485624
+    McWMin: iteration  20 energy for spin 1       -4.948717 Ha mid-point:         0.494945
+    McWMin: iteration  21 energy for spin 1       -4.967857 Ha mid-point:         0.505723
+    McWMin: iteration  22 energy for spin 1       -4.991147 Ha mid-point:         0.519544
+    McWMin: iteration  23 energy for spin 1       -5.017688 Ha mid-point:         0.535134
+    McWMin: iteration  24 energy for spin 1       -5.043834 Ha mid-point:         0.548220
+    McWMin: iteration  25 energy for spin 1       -5.065189 Ha mid-point:         0.553774
+    McWMin: iteration  26 energy for spin 1       -5.078974 Ha mid-point:         0.551372
+    McWMin: iteration  27 energy for spin 1       -5.084631 Ha mid-point:         0.545541
+    McWMin: rounding error found, spin:   1        0.545541       -5.084631        0.538352       -5.082535
+    McWMin: after  28 iterations, energy is       -10.165070 Ha
+
+    earlyDM: starting
+    earlyDM: iteration:   1 Energy:       -10.143377 Ha Residual:     0.828939E+00
+    earlyDM: dE        -0.021027 Ha linearity:         0.010175
+    earlyDM: iteration:   2 Energy:       -10.164499 Ha Residual:     0.808506E+00
+    earlyDM: transition to lateDM after   2 iterations
+    lateDM:  iteration:   1 Energy:        -9.859542 Ha Residual:     0.237525E+00
+    lateDM: R2 is     0.485791E+00
+    lateDM: Residual before electron gradient correction:     0.550528E+00
+    lateDM: New residual:     0.210267E+00
+    lateDM:  iteration:   2 Energy:       -10.180233 Ha Residual:     0.210267E+00
+    lateDM: R2 is     0.443731E+00
+    lateDM: Residual before electron gradient correction:     0.337420E+00
+    lateDM: New residual:     0.161266E+00
+    lateDM:  iteration:   3 Energy:       -10.801093 Ha Residual:     0.161266E+00
+    lateDM: R2 is     0.369772E+00
+    lateDM: Residual before electron gradient correction:     0.283552E+00
+    lateDM: New residual:     0.148687E+00
+    lateDM:  iteration:   4 Energy:       -10.945208 Ha Residual:     0.148687E+00
+    lateDM: R2 is     0.366904E+00
+    lateDM: Residual before electron gradient correction:     0.306487E+00
+    lateDM: New residual:     0.158027E+00
+    lateDM:  iteration:   5 Energy:       -11.055829 Ha Residual:     0.158027E+00
+    lateDM: R2 is     0.373251E+00
+    lateDM: Residual before electron gradient correction:     0.344040E+00
+    lateDM: New residual:     0.154990E+00
+    lateDM:  iteration:   6 Energy:       -11.071308 Ha Residual:     0.154990E+00
+    lateDM: R2 is     0.391375E+00
+    lateDM: Residual before electron gradient correction:     0.266089E+00
+    lateDM: New residual:     0.122558E+00
+    lateDM:  iteration:   7 Energy:       -11.357323 Ha Residual:     0.122558E+00
+    lateDM: R2 is     0.322164E+00
+    lateDM: Residual before electron gradient correction:     0.936623E-01
+    lateDM: New residual:     0.516477E-01
+    lateDM:  iteration:   8 Energy:       -11.785422 Ha Residual:     0.516477E-01
+    lateDM: R2 is     0.198882E+00
+    lateDM: Residual before electron gradient correction:     0.423303E-01
+    lateDM: New residual:     0.274600E-01
+    lateDM:  iteration:   9 Energy:       -11.956182 Ha Residual:     0.274600E-01
+    lateDM: R2 is     0.146088E+00
+    lateDM: Residual before electron gradient correction:     0.218884E-01
+    lateDM: New residual:     0.153767E-01
+    lateDM:  iteration:  10 Energy:       -12.059224 Ha Residual:     0.153767E-01
+    lateDM: R2 is     0.111237E+00
+    lateDM: Residual before electron gradient correction:     0.790986E-02
+    lateDM: New residual:     0.636825E-02
+    lateDM:  iteration:  11 Energy:       -12.164742 Ha Residual:     0.636825E-02
+    lateDM: R2 is     0.689393E-01
+    lateDM: Residual before electron gradient correction:     0.622958E-02
+    lateDM: New residual:     0.375059E-02
+    lateDM:  iteration:  12 Energy:       -12.203049 Ha Residual:     0.375059E-02
+    lateDM: R2 is     0.535092E-01
+    lateDM: Residual before electron gradient correction:     0.393879E-02
+    lateDM: New residual:     0.250696E-02
+    lateDM:  iteration:  13 Energy:       -12.218879 Ha Residual:     0.250696E-02
+    lateDM: R2 is     0.445110E-01
+    lateDM: Residual before electron gradient correction:     0.282408E-02
+    lateDM: New residual:     0.144903E-02
+    lateDM:  iteration:  14 Energy:       -12.242165 Ha Residual:     0.144903E-02
+    lateDM: R2 is     0.328291E-01
+    lateDM: Residual before electron gradient correction:     0.228405E-02
+    lateDM: New residual:     0.902748E-03
+    lateDM:  iteration:  15 Energy:       -12.253374 Ha Residual:     0.902748E-03
+    lateDM: R2 is     0.264171E-01
+    lateDM: Residual before electron gradient correction:     0.227048E-02
+    lateDM: New residual:     0.560240E-03
+    lateDM:  iteration:  16 Energy:       -12.261743 Ha Residual:     0.560240E-03
+    lateDM: R2 is     0.207173E-01
+    lateDM: Residual before electron gradient correction:     0.226849E-02
+    lateDM: New residual:     0.306209E-03
+    lateDM:  iteration:  17 Energy:       -12.269618 Ha Residual:     0.306209E-03
+    lateDM: R2 is     0.153429E-01
+    lateDM: Residual before electron gradient correction:     0.224743E-02
+    lateDM: New residual:     0.175584E-03
+    lateDM:  iteration:  18 Energy:       -12.274908 Ha Residual:     0.175584E-03
+    lateDM: R2 is     0.114885E-01
+    lateDM: Residual before electron gradient correction:     0.213316E-02
+    lateDM: New residual:     0.107711E-03
+    lateDM:  iteration:  19 Energy:       -12.277961 Ha Residual:     0.107711E-03
+    lateDM: R2 is     0.923168E-02
+    lateDM: Residual before electron gradient correction:     0.210509E-02
+    lateDM: New residual:     0.722924E-04
+    lateDM:  iteration:  20 Energy:       -12.279694 Ha Residual:     0.722924E-04
+    lateDM: R2 is     0.750911E-02
+    lateDM: Residual before electron gradient correction:     0.199350E-02
+    lateDM: New residual:     0.432477E-04
+    lateDM:  iteration:  21 Energy:       -12.281372 Ha Residual:     0.432477E-04
+    lateDM: R2 is     0.577765E-02
+    lateDM: Residual before electron gradient correction:     0.192448E-02
+    lateDM: New residual:     0.290699E-04
+    lateDM:  iteration:  22 Energy:       -12.282285 Ha Residual:     0.290699E-04
+    lateDM: R2 is     0.472815E-02
+    lateDM: Residual before electron gradient correction:     0.195336E-02
+    lateDM: New residual:     0.170977E-04
+    lateDM:  iteration:  23 Energy:       -12.283152 Ha Residual:     0.170977E-04
+    lateDM: R2 is     0.352039E-02
+    lateDM: Residual before electron gradient correction:     0.217969E-02
+    lateDM: New residual:     0.719707E-05
+    lateDM:  iteration:  24 Energy:       -12.283933 Ha Residual:     0.719707E-05
+    lateDM: R2 is     0.233469E-02
+    lateDM: Residual before electron gradient correction:     0.222541E-02
+    lateDM: New residual:     0.484454E-05
+    lateDM:  iteration:  25 Energy:       -12.284110 Ha Residual:     0.484454E-05
+    lateDM: R2 is     0.201614E-02
+    lateDM: Residual before electron gradient correction:     0.227987E-02
+    lateDM: New residual:     0.310592E-05
+    lateDM:  iteration:  26 Energy:       -12.284226 Ha Residual:     0.310592E-05
+    lateDM: R2 is     0.153803E-02
+    lateDM: Residual before electron gradient correction:     0.232396E-02
+    lateDM: New residual:     0.180843E-05
+    lateDM:  iteration:  27 Energy:       -12.284296 Ha Residual:     0.180843E-05
+    lateDM: R2 is     0.116090E-02
+    lateDM: Residual before electron gradient correction:     0.233296E-02
+    lateDM: New residual:     0.108830E-05
+    lateDM:  iteration:  28 Energy:       -12.284322 Ha Residual:     0.108830E-05
+    lateDM: R2 is     0.881557E-03
+    lateDM: Residual before electron gradient correction:     0.232380E-02
+    lateDM: New residual:     0.541519E-06
+    lateDM:  iteration:  29 Energy:       -12.284329 Ha Residual:     0.541519E-06
+    lateDM: R2 is     0.641309E-03
+    lateDM: Residual before electron gradient correction:     0.232621E-02
+    lateDM: New residual:     0.336531E-06
+    lateDM:  iteration:  30 Energy:       -12.284317 Ha Residual:     0.336531E-06
+    lateDM: R2 is     0.521090E-03
+    lateDM: Residual before electron gradient correction:     0.233595E-02
+    lateDM: New residual:     0.241643E-06
+    lateDM:  iteration:  31 Energy:       -12.284303 Ha Residual:     0.241643E-06
+    lateDM: R2 is     0.568273E-03
+    lateDM: Residual before electron gradient correction:     0.233503E-02
+    lateDM: New residual:     0.239676E-06
+    lateDM:  iteration:  32 Energy:       -12.284303 Ha Residual:     0.239676E-06
+    lateDM: R2 is     0.536281E-03
+    lateDM: Residual before electron gradient correction:     0.234269E-02
+    lateDM: New residual:     0.179297E-06
+    lateDM:  iteration:  33 Energy:       -12.284296 Ha Residual:     0.179297E-06
+    lateDM: R2 is     0.384116E-03
+    lateDM: Residual before electron gradient correction:     0.235726E-02
+    lateDM: New residual:     0.103225E-06
+    lateDM:  iteration:  34 Energy:       -12.284278 Ha Residual:     0.103225E-06
+    lateDM: R2 is     0.283597E-03
+    lateDM: Residual before electron gradient correction:     0.236391E-02
+    lateDM: New residual:     0.668180E-07
+
+    lateDM: reached residual of     0.668180E-07 after  34 iterations
+
+          Harris-Foulkes Energy            :       -33.560472917047967 Ha
+          (TS=0 as O(N) or entropic contribution is negligible)
+          DFT Total Energy                 :       -33.560472917048017 Ha
+          Total number of electrons        :        32.000097258354643
+    Fermi level=     -0.14285 Ha
+      | Number of electrons      =        32.000097
+      |* band energy as 2Tr[K.H] =       -12.284261200060538 Ha
+      |  screened ion-ion energy =       -21.810670549449135 Ha
+      |  Ha correction           =         0.024730819002410 Ha
+      |  XC correction           =         0.509728013459294 Ha
+      |* Harris-Foulkes energy   =       -33.560472917047967 Ha
+      |* DFT total energy        =       -33.560472917048017 Ha
+      |  estimated accuracy      =         0.000000000000050 Ha
+
+    force: Forces on atoms (Ha/a0)
+    force:  Atom   X              Y              Z
+    force:     1  -0.0000001262  -0.0000001745   0.0000000509
+    force:     2  -0.0000000218  -0.0000001469  -0.0000000748
+    force:     3  -0.0000001405  -0.0000000213  -0.0000000028
+    force:     4  -0.0000000456  -0.0000002089  -0.0000001561
+    force:     5  -0.0000000104  -0.0000001060  -0.0000000597
+    force:     6  -0.0000000777   0.0000000100  -0.0000001265
+    force:     7  -0.0000000548  -0.0000001525  -0.0000000254
+    force:     8  -0.0000002988  -0.0000001281   0.0000001358
+
+    force: Maximum force :        0.00000030(Ha/a0) on atom         8 in x direction
+    force: Force Residual:        0.00000021 Ha/a0
+    force: Total stress:           -10.11819008      -10.11818128      -10.11818054 GPa
+    force: Average pressure:     10.11818397 GPa
+
+    force: Finished force
+    get_E_and_F: Change in energy during last step of electronic optimisation:  0.16515E-04
+
+    BIBLIOGRAPHY: Please consider citing the following references in the conquest.bib file
+
+    CONQUEST:         Bowler2002pt, Miyazaki2004, Nakata2020
+    Basis:            Bowler2019
+    DM:               Bowler:1999if, Bowler2001, Bowler2010
+    Pseudopotentials: Hamann2013, Bowler2019
+    XC functional:    Perdew1996
+
+    Max total mem use is            105.816 MB
+
+    Total run time was:              21.862 seconds

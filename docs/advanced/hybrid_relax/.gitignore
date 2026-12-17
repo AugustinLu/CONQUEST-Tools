@@ -1,0 +1,4 @@
+# CONQUEST calculations made by the notebooks
+cq_runs_*/
+.ipynb_checkpoints/
+exec_*.log

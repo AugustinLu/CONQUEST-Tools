@@ -1,0 +1,31 @@
+AtomMove.TypeOfRun static
+IO.Coordinates coords.dat
+IO.Iprint 0
+Grid.GridCutoff 50
+DM.SolutionMethod diagon
+
+Diag.KspaceLines T
+Diag.NumKptLines 4
+Diag.NumKpts 5
+%block Diag.KpointLines
+0.0 0.0 0.0
+0.5 0.0 0.0
+0.5 0.0 0.0
+0.5 0.5 0.0
+0.5 0.5 0.0
+0.0 0.0 0.0
+0.0 0.0 0.0
+0.5 0.5 0.5
+%endblock
+
+IO.outputWF T
+IO.write_proj_DOS T
+IO.MatrixFile.BinaryFormat F
+IO.WFRangeRelative T
+IO.min_wf_E -0.06
+IO.max_wf_E 0.06
+
+General.NumberOfSpecies 1
+%block ChemicalSpeciesLabel
+ 1 28.086 Si
+%endblock

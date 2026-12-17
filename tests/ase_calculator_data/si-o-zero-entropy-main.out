@@ -1,0 +1,263 @@
+    ________________________________________________________________________
+                                                                            
+                                    CONQUEST                                
+                                                                            
+                Concurrent Order N QUantum Electronic STructure             
+    ________________________________________________________________________
+                                                                            
+     Conquest lead developers:                                              
+      D.R.Bowler (UCL, NIMS), T.Miyazaki (NIMS), A.Nakata (NIMS),           
+      L. Truflandier (U. Bordeaux)                                          
+                                                                            
+     Developers:                                                            
+      M.Arita (NIMS), J.S.Baker (UCL), V.Brazdova (UCL), R.Choudhury (UCL), 
+      S.Y.Mujahed (UCL), J.T.Poulton (UCL), Z.Raza (NIMS), A.Sena (UCL),    
+      U.Terranova (UCL), L.Tong (UCL), A.Torralba (NIMS)                    
+                                                                            
+     Early development:                                                     
+      I.J.Bush (STFC), C.M.Goringe (Keele), E.H.Hernandez (Keele)           
+                                                                            
+     Original inspiration and project oversight:                            
+      M.J.Gillan (Keele, UCL)                                               
+    ________________________________________________________________________
+
+          Reading ion files
+
+          symbol = O 
+          label = O                   
+          z =      8.00000
+          zval_int, zval =      6.00000
+          mass =      16.0000000000000    
+          self_energy =      0.00000000000000    
+          lmax_basis, n_orbnl =    2   5
+          lmax_projs, n_pjnl =    2   5
+          XC functional code =  -116133
+          PSEUDO_TM: i, l,n, ekb =   0  1    6.0500315330000003
+          PSEUDO_TM: i, l,n, ekb =   0  2    0.8203628960000000
+          PSEUDO_TM: i, l,n, ekb =   1  1   -4.7396168243999997
+          PSEUDO_TM: i, l,n, ekb =   1  2   -1.1538406010000000
+          PSEUDO_TM: i, l,n, ekb =   2  1   -1.3358344863000000
+          symbol = Si
+          label = Si                  
+          z =     14.00000
+          zval_int, zval =      4.00000
+          mass =      28.0900000000000    
+          self_energy =      0.00000000000000    
+          lmax_basis, n_orbnl =    2   5
+          lmax_projs, n_pjnl =    2   6
+          XC functional code =  -116133
+          PSEUDO_TM: i, l,n, ekb =   0  1    5.3844263584999998
+          PSEUDO_TM: i, l,n, ekb =   0  2    0.8438237534000000
+          PSEUDO_TM: i, l,n, ekb =   1  1    2.6632591715000000
+          PSEUDO_TM: i, l,n, ekb =   1  2    0.6158536093000000
+          PSEUDO_TM: i, l,n, ekb =   2  1   -2.2672192439000001
+          PSEUDO_TM: i, l,n, ekb =   2  2   -0.4580433565000000
+
+    Simulation cell dimensions:     7.8991 a0 x     7.8991 a0 x    10.0533 a0
+
+      Atomic coordinates (a0)
+         Atom         X         Y         Z  Species
+            1    0.1117    0.1118    0.0000        2
+            2    3.9009    3.9009    2.4145        2
+            3    5.4794    5.4794    0.0000        1
+            4    1.5836    6.4005    2.4441        1
+            5    6.4005    1.5836    2.4441        1
+            6    7.8469    7.8469    5.0267        2
+            7    3.9009    3.9009    7.6388        2
+            8    2.3502    2.3502    5.0267        1
+            9    5.4568    5.4568    5.0267        1
+           10    1.5836    6.4005    7.6093        1
+           11    6.4005    1.5836    7.6093        1
+        Number of processor groups for k-point parallelisation:     1
+
+WARNING: PaddingHmatrix is forced to be false
+
+        Block size (row, col):    13   13
+        Proc grid (row, col):     1    8
+        Number of Kpoints:    1
+
+    Default k-point sampling of Gamma point only
+         All    1 Kpoints in fractional coordinates: 
+            1       0.000000       0.000000       0.000000       1.000
+          Value of kT used for smearing:   0.001000Ha
+          Partitioning method:  1
+          Partitioning using Hilbert curves
+          ---------------------------------
+
+          checking if total number of partitions >= number of procs...           PASS
+          checking if number of occupied partitions >= number of procs...           PASS
+          checking if total N atoms in partitions == N atoms in cell...           PASS
+          checking if total N support fns in partitions == N sf in cell...           PASS
+          checking if atoms are correctly assigned to partitions...           PASS
+
+          Detected system type: bulk
+
+
+    This calculation includes non-local pseudopotentials,
+    with a maximum core radius of      7.03599865
+        Matrix S   has range     14.92043761
+        Matrix L   has range      1.00000000
+        Matrix H   has range     14.92043761
+        Matrix AP  has range     14.49621746
+        Matrix LS  has range     15.92043761
+        Matrix LH  has range     15.92043761
+        Matrix LSL has range     16.92043761
+        Matrix SLS has range     30.84087522
+        Matrix T   has range     14.28000000
+        Matrix TS  has range     29.20043761
+        Matrix TH  has range     29.20043761
+        Matrix TL  has range     15.28000000
+        Matrix PA  has range     14.49621746
+        Matrix LT  has range      1.00000000
+        Matrix SL  has range     15.92043761
+        Matrix TT  has range     14.28000000
+        Matrix HL  has range     15.92043761
+        Matrix X   has range      2.00000000
+        Matrix SX  has range      2.00000000
+
+    This job was run on  2026/10/03 at 23:53 +0900
+    Code was compiled on 2025/02/06 at 13:57 +0900
+    Version comment: Git Branch: develop; tag, hash: v1.4-13-g34e73a240
+
+    Job title: O7Si4                                                                           
+    Job to be run: static calculation
+
+    Ground state search:
+      Support functions represented with PAO basis
+      1:1 PAO to SF mapping
+      Non-spin-polarised electrons
+      Solving for the K matrix using diagonalisation 
+      Using order  0 Methfessel-Paxton smearing
+
+    Integration grid size:     36 x   36 x   48
+    Integration grid blocks:    4 x    4 x    4
+
+    Integration grid spacing:  0.219 a0 x 0.219 a0 x 0.209 a0
+
+    Number of species:  2
+    --------------------------------------------------------
+    |   #  mass (au)  Charge (e)  SF Rad (a0)  NSF  Label  |
+    --------------------------------------------------------
+    |   1     15.999       6.000        5.266   13  O      |
+    |   2     28.085       4.000        7.460   13  Si     |
+    --------------------------------------------------------
+          SCF tolerance:                 0.00000100
+          SCF iterations:               150
+    Hamann (ONCVPSP) pseudopotential will be used. 
+
+    The calculation will be performed on     8 processes
+
+    Using the default matrix multiplication kernel
+    LibXC version:  6. 2. 2
+    Using the GGA functional Perdew, Burke & Ernzerhof SOL
+    Using the GGA functional Perdew, Burke & Ernzerhof SOL
+
+           radial cut-off to be used is taken to be max PAO cut-off radius for this species:    4.856058
+
+           greatest ang. mom. for making density from PAOs:  2
+
+           radial cut-off to be used is taken to be max PAO cut-off radius for this species:    7.035999
+
+           greatest ang. mom. for making density from PAOs:  2
+    Minimum blocs/proc is       24. Maximum blocs/proc is      324
+    set_atom_dens: In set_atomic_density, electrons :      58.000000000000
+ matrix_size & matrix_size_padH =          143         143
+
+    Screened ion int: energy:    -100.503122534202 Ha
+
+    new_SC_potl: Starting.  Tolerance:  0.10000E-05
+
+    PulayMixSC: Starting Pulay mixing, A_up =  0.500 A_dn =  0.500
+    PulayMixSC: Spin non-polarised calculation.
+          Harris-Foulkes Energy            :      -132.911119087126821 Ha
+          (TS=0 as O(N) or entropic contribution is negligible)
+          DFT Total Energy                 :      -132.373853086907502 Ha
+          Total number of electrons        :        58.000000000000050
+    PulayMixSC: Pulay iteration     1 residual:              0.71055E-02
+          Harris-Foulkes Energy            :      -132.705917976110982 Ha
+          (TS=0 as O(N) or entropic contribution is negligible)
+          DFT Total Energy                 :      -132.656588082587291 Ha
+          Total number of electrons        :        58.000028498291798
+    PulayMixSC: Pulay iteration     2 residual:              0.28846E-02
+          Harris-Foulkes Energy            :      -132.687204226697332 Ha
+          (TS=0 as O(N) or entropic contribution is negligible)
+          DFT Total Energy                 :      -132.685794312139365 Ha
+          Total number of electrons        :        58.000039335555073
+    PulayMixSC: Pulay iteration     3 residual:              0.96458E-03
+          Harris-Foulkes Energy            :      -132.686649666276935 Ha
+          (TS=0 as O(N) or entropic contribution is negligible)
+          DFT Total Energy                 :      -132.685157678516276 Ha
+          Total number of electrons        :        58.000055292743340
+    PulayMixSC: Pulay iteration     4 residual:              0.30339E-03
+          Harris-Foulkes Energy            :      -132.686195869770302 Ha
+          (TS=0 as O(N) or entropic contribution is negligible)
+          DFT Total Energy                 :      -132.686165214716937 Ha
+          Total number of electrons        :        58.000056324005570
+    PulayMixSC: Pulay iteration     5 residual:              0.56106E-04
+          Harris-Foulkes Energy            :      -132.686182181574964 Ha
+          (TS=0 as O(N) or entropic contribution is negligible)
+          DFT Total Energy                 :      -132.686179896538533 Ha
+          Total number of electrons        :        58.000056439420369
+    PulayMixSC: Pulay iteration     6 residual:              0.15188E-04
+          Harris-Foulkes Energy            :      -132.686180909326538 Ha
+          (TS=0 as O(N) or entropic contribution is negligible)
+          DFT Total Energy                 :      -132.686180654483167 Ha
+          Total number of electrons        :        58.000056486583318
+    PulayMixSC: Pulay iteration     7 residual:              0.47406E-05
+          Harris-Foulkes Energy            :      -132.686180788177921 Ha
+          (TS=0 as O(N) or entropic contribution is negligible)
+          DFT Total Energy                 :      -132.686180763187849 Ha
+          Total number of electrons        :        58.000056478707009
+    PulayMixSC: Pulay iteration     8 residual:              0.16436E-05
+          Harris-Foulkes Energy            :      -132.686180779610424 Ha
+          (TS=0 as O(N) or entropic contribution is negligible)
+          DFT Total Energy                 :      -132.686180778457356 Ha
+          Total number of electrons        :        58.000056486631628
+    PulayMixSC: Pulay iteration     9 residual:              0.41492E-06
+    PulayMixSC: Reached SCF tolerance of  0.41492E-06 after      9 iterations
+      | Number of electrons      =        58.000056
+      |* band energy as 2Tr[K.H] =       -33.321249701668634 Ha
+      |  screened ion-ion energy =      -100.503122534202262 Ha
+      |  Ha correction           =        -3.095162757407250 Ha
+      |  XC correction           =         4.233347350224267 Ha
+      |* Harris-Foulkes energy   =      -132.686180779610424 Ha
+      |* DFT total energy        =      -132.686180778457356 Ha
+      |  estimated accuracy      =        -0.000000001153069 Ha
+
+    force: Forces on atoms (Ha/a0)
+    force:  Atom   X              Y              Z
+    force:     1  -0.0000465935  -0.0000475938   0.0000000008
+    force:     2  -0.0000697912  -0.0000706351   0.0000687576
+    force:     3  -0.0002469187  -0.0002450868  -0.0000000039
+    force:     4  -0.0003567550  -0.0002565849  -0.0000086636
+    force:     5  -0.0002589955  -0.0003554811  -0.0000071632
+    force:     6  -0.0004053115  -0.0004068144  -0.0000000006
+    force:     7  -0.0000697903  -0.0000706342  -0.0000687564
+    force:     8  -0.0001994417  -0.0001992605   0.0000000003
+    force:     9  -0.0003277311  -0.0003286427  -0.0000000009
+    force:    10  -0.0003567553  -0.0002565851   0.0000086638
+    force:    11  -0.0002589957  -0.0003554814   0.0000071635
+
+    force: Maximum force :        0.00040681(Ha/a0) on atom         6 in y direction
+    force: Force Residual:        0.00037570 Ha/a0
+    force: Total stress:          5.16818862     7.30699386    -0.00000008 GPa
+                             7.30699386     5.16796388    -0.00000008    
+                             0.00000004     0.00000004    -5.45899748    
+    force: Average pressure:     -1.62571834 GPa
+
+    force: Finished force
+    get_E_and_F: Change in energy during last step of electronic optimisation:  0.85675E-08
+
+    BIBLIOGRAPHY: Please consider citing the following references in the conquest.bib file
+
+    CONQUEST:         Bowler2002pt, Miyazaki2004, Nakata2020
+    Basis:            Bowler2019
+    DM:               Bowler:2006xr
+    Pseudopotentials: Hamann2013, Bowler2019
+    XC references from LibXC:
+
+    Warnings written to file Conquest_warnings; please check
+
+    Max total mem use is            235.923 MB
+
+    Total run time was:              10.509 seconds

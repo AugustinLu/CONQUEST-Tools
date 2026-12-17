@@ -1,0 +1,24 @@
+      |* Harris-Foulkes energy   =       -55.733637569098399 Ha
+      force: Maximum force :        0.08586185(Ha/a0) on atom        12 in z direction
+    GeomOpt - Iter:    0 MaxF:   0.08586185 Ha/a0 E:     -55.73363757 Ha dE:     0.00000000 Ha
+      |* Harris-Foulkes energy   =       -55.746836066285482 Ha
+      force: Maximum force :        0.02421682(Ha/a0) on atom        12 in x direction
+    GeomOpt - Iter:    1 MaxF:   0.02421682 Ha/a0 E:     -55.74683607 Ha dE:    -0.01319850 Ha
+    Maximum force:               0.02421682 Ha/a0
+      |* Harris-Foulkes energy   =       -55.750582320715253 Ha
+      force: Maximum force :        0.02091255(Ha/a0) on atom        11 in z direction
+    GeomOpt - Iter:    2 MaxF:   0.02091255 Ha/a0 E:     -55.75058232 Ha dE:    -0.00374625 Ha
+    Maximum force:               0.02091255 Ha/a0
+      |* Harris-Foulkes energy   =       -55.756022525463763 Ha
+      force: Maximum force :        0.01410314(Ha/a0) on atom         2 in z direction
+    GeomOpt - Iter:    3 MaxF:   0.01410314 Ha/a0 E:     -55.75602253 Ha dE:    -0.00544020 Ha
+    Maximum force:               0.01410314 Ha/a0
+      |* Harris-Foulkes energy   =       -55.758366767486038 Ha
+      force: Maximum force :        0.00535393(Ha/a0) on atom        12 in z direction
+    GeomOpt - Iter:    4 MaxF:   0.00535393 Ha/a0 E:     -55.75836677 Ha dE:    -0.00234424 Ha
+    Maximum force:               0.00535393 Ha/a0
+      |* Harris-Foulkes energy   =       -55.758501486916046 Ha
+      force: Maximum force :        0.00305561(Ha/a0) on atom        12 in x direction
+    GeomOpt - Iter:    5 MaxF:   0.00305561 Ha/a0 E:     -55.75850149 Ha dE:    -0.00013472 Ha
+    Maximum force:               0.00305561 Ha/a0
+    Total run time was:              70.215 seconds

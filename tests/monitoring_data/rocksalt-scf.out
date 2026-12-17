@@ -1,0 +1,11 @@
+    PulayMixSC: Starting Pulay mixing, A_up =  0.500 A_dn =  0.500
+    PulayMixSC: Spin non-polarised calculation.
+    PulayMixSC: Pulay iteration     1 residual:              0.14583E-02
+    PulayMixSC: Pulay iteration     2 residual:              0.35995E-03
+    PulayMixSC: Pulay iteration     3 residual:              0.13095E-03
+    PulayMixSC: Pulay iteration     4 residual:              0.17720E-04
+    PulayMixSC: Pulay iteration     5 residual:              0.30917E-05
+    PulayMixSC: Pulay iteration     6 residual:              0.71879E-07
+    PulayMixSC: Reached SCF tolerance of  0.71879E-07 after      6 iterations
+      |* Harris-Foulkes energy   =      -248.898049994197549 Ha
+    Total run time was:              10.114 seconds

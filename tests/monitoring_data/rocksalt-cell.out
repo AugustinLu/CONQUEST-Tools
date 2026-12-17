@@ -1,0 +1,21 @@
+      |* Harris-Foulkes energy   =      -248.910188075461093 Ha
+      force: Maximum force :        0.00000000(Ha/a0) on atom         1 in z direction
+    GeomOpt - Iter:    0 MaxStr:   1.54988277 GPa H:    -248.91018765 Ha dH:   0.00000000Ha
+      |* Harris-Foulkes energy   =      -248.910949088756695 Ha
+      |* Harris-Foulkes energy   =      -248.911245281225746 Ha
+      |* Harris-Foulkes energy   =      -248.911600780713798 Ha
+      |* Harris-Foulkes energy   =      -248.911968582591697 Ha
+      |* Harris-Foulkes energy   =      -248.912002208631179 Ha
+      |* Harris-Foulkes energy   =      -248.910714088995576 Ha
+      |* Harris-Foulkes energy   =      -248.912063368945439 Ha
+      force: Maximum force :        0.00000000(Ha/a0) on atom         1 in z direction
+    GeomOpt - Iter:    1 MaxStr:   0.03411190 GPa H:    -248.91206297 Ha dH:  -0.00187532Ha
+      PulayMixSC: reached SCF residual of  0.75786E-06 after      1 iterations
+      |* Harris-Foulkes energy   =      -248.912063773337337 Ha
+      PulayMixSC: reached SCF residual of  0.56230E-06 after      1 iterations
+      |* Harris-Foulkes energy   =      -248.912063404272828 Ha
+      PulayMixSC: reached SCF residual of  0.37235E-06 after      1 iterations
+      |* Harris-Foulkes energy   =      -248.912063801406163 Ha
+      force: Maximum force :        0.00000000(Ha/a0) on atom         7 in z direction
+    GeomOpt - Iter:    2 MaxStr:   0.00012148 GPa H:    -248.91206340 Ha dH:  -0.00000043Ha
+    Total run time was:              78.867 seconds

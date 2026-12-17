@@ -1,0 +1,82 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "conquest-tools"
+authors = [
+    { name = "Augustin Lu" },
+]
+description = "ASE calculator, graphical user interface and viewers for CONQUEST"
+dynamic = ["version"]
+readme = "README.rst"
+license = "MIT AND LGPL-2.1-or-later"
+license-files = ["LICENSE", "LICENSES/*"]
+keywords = ["CONQUEST", "DFT", "linear-scaling", "electronic structure", "ASE"]
+requires-python = ">=3.10"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Scientific/Engineering :: Chemistry",
+]
+dependencies = [
+    # Floors: the oldest versions the test suite passes with, checked in CI by
+    # the "oldest dependencies" job.  No upper bounds.
+    "psutil>=5.9.0",
+    "PySide6>=6.2.2",
+    "py3Dmol>=1.8.0",
+    # The calculator is built on ase.calculators.genericfileio and ase.config,
+    # both new in 3.23.
+    "ase>=3.23",
+    "numpy>=1.21.3",
+    # Converts the wavefunction coefficients of the band and PDOS viewers;
+    # without it NumPy does, with the same result in twice the time.
+    "pyarrow>=6.0",
+    # 0.12.3 fails with PySide6 6.2.2 ("native Qt signal is not callable").
+    "pyqtgraph>=0.12.4",
+    # backend_qtagg, for Qt 6, is new in 3.5.
+    "matplotlib>=3.5",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0", "pytest-qt>=4.0"]
+# SeeK-path (and its spglib dependency) let the band viewer label k-points from
+# the crystal's actual space group instead of the Bravais lattice alone.
+# get_path_orig_cell is new in SeeK-path 2.1.
+symmetry = ["seekpath>=2.1.0"]
+
+[project.urls]
+Repository = "https://github.com/AugustinLu/CONQUEST-Tools"
+Documentation = "https://github.com/AugustinLu/CONQUEST-Tools/tree/main/docs"
+Changelog = "https://github.com/AugustinLu/CONQUEST-Tools/blob/main/CHANGELOG.rst"
+Issues = "https://github.com/AugustinLu/CONQUEST-Tools/issues"
+CONQUEST = "https://github.com/OrderN/CONQUEST-release"
+
+[project.scripts]
+conquest-gui = "conquest_gui._launch:gui"
+conquest-input-check = "conquest_gui.check_input:main"
+conquest-structure-convert = "conquest_gui.convert_structure:main"
+conquest-pdos = "conquest_gui._launch:pdos"
+conquest-ldos = "conquest_gui._launch:ldos"
+conquest-bands = "conquest_gui._launch:bands"
+conquest-basis = "conquest_gui._launch:basis"
+conquest-potential = "conquest_gui._launch:potential"
+
+# File formats for ase.io.read and ase.io.write.
+[project.entry-points."ase.ioformats"]
+conquest = "conquest_tools._ase_formats:conquest"
+conquest-input = "conquest_tools._ase_formats:conquest_input"
+conquest-out = "conquest_tools._ase_formats:conquest_out"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["conquest_gui*", "conquest_tools*"]
+
+[tool.setuptools.package-data]
+conquest_gui = ["*.json.example"]
+conquest_tools = ["*.json"]
+
+[tool.setuptools.dynamic]
+version = {attr = "conquest_tools._version.__version__"}

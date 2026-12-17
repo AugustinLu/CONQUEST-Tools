@@ -1,0 +1,33 @@
+IO.Title                    Si(001) 1x1 slab, 12 layers, bare surfaces
+IO.Coordinates              coords.dat
+IO.FractionalAtomicCoords   T
+IO.Iprint                   1
+AtomMove.TypeOfRun          static
+General.NumberOfSpecies     1
+General.PseudopotentialType Hamann
+General.FunctionalType      101
+Grid.GridCutoff             80
+DM.SolutionMethod           diagon
+Diag.MPMesh                 T
+Diag.MPMeshX                4
+Diag.MPMeshY                4
+Diag.MPMeshZ                1
+Diag.SmearingType           1
+Diag.kT                     0.002
+minE.SelfConsistent         T
+minE.SCTolerance            1e-6
+SC.OutputAveragePotential   T
+SC.MaxIters                 80
+IO.outputWF                 T
+IO.write_proj_DOS           T
+IO.MatrixFile.BinaryFormat  F
+IO.WFRangeRelative          T
+IO.min_wf_E                 -0.25
+IO.max_wf_E                 0.10
+%block ChemicalSpeciesLabel
+1 28.086 Si
+%endblock
+%block Si
+Atom.NumberOfSupports       9
+Atom.SupportFunctionRange   7.12
+%endblock

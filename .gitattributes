@@ -1,0 +1,10 @@
+# The reference calculation in tests/test_si_cubic/ is verbatim CONQUEST output,
+# committed so the parser tests run without a CONQUEST binary. It is data, not
+# source: never edited by hand, and reviewing it line by line is meaningless.
+# Mark it generated so GitHub collapses it in pull requests, and -diff so it is
+# summarised rather than expanded in diffs.
+tests/test_si_cubic/** linguist-generated=true
+tests/test_si_cubic/** -diff
+# The same holds for the CONQUEST output the calculator tests read.
+tests/ase_calculator_data/** linguist-generated=true
+tests/ase_calculator_data/*.out -diff

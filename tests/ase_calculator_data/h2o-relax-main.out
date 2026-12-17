@@ -1,0 +1,930 @@
+    ________________________________________________________________________
+                                                                            
+                                    CONQUEST                                
+                                                                            
+                Concurrent Order N QUantum Electronic STructure             
+    ________________________________________________________________________
+                                                                            
+     Conquest lead developers:                                              
+      D.R.Bowler (UCL, NIMS), T.Miyazaki (NIMS), A.Nakata (NIMS),           
+      L. Truflandier (U. Bordeaux)                                          
+                                                                            
+     Developers:                                                            
+      M.Arita (NIMS), J.S.Baker (UCL), V.Brazdova (UCL), R.Choudhury (UCL), 
+      S.Y.Mujahed (UCL), J.T.Poulton (UCL), Z.Raza (NIMS), A.Sena (UCL),    
+      U.Terranova (UCL), L.Tong (UCL), A.Torralba (NIMS)                    
+                                                                            
+     Early development:                                                     
+      I.J.Bush (STFC), C.M.Goringe (Keele), E.H.Hernandez (Keele)           
+                                                                            
+     Original inspiration and project oversight:                            
+      M.J.Gillan (Keele, UCL)                                               
+    ________________________________________________________________________
+
+          Reading ion files
+
+          symbol = H 
+          label = H                   
+          z =      1.00000
+          zval_int, zval =      1.00000
+          mass =      1.01000000000000    
+          self_energy =      0.00000000000000    
+          lmax_basis, n_orbnl =    1   2
+          lmax_projs, n_pjnl =    1   3
+          XC functional code =      101
+          PSEUDO_TM: i, l,n, ekb =   0  1   -1.7011234742000001
+          PSEUDO_TM: i, l,n, ekb =   0  2   -0.5344839179999999
+          PSEUDO_TM: i, l,n, ekb =   1  1   -0.5033211149000000
+          symbol = O 
+          label = O                   
+          z =      8.00000
+          zval_int, zval =      6.00000
+          mass =      16.0000000000000    
+          self_energy =      0.00000000000000    
+          lmax_basis, n_orbnl =    2   3
+          lmax_projs, n_pjnl =    2   5
+          XC functional code =      101
+          PSEUDO_TM: i, l,n, ekb =   0  1    6.0567354738999999
+          PSEUDO_TM: i, l,n, ekb =   0  2    0.8240240975999999
+          PSEUDO_TM: i, l,n, ekb =   1  1   -4.7171295599000000
+          PSEUDO_TM: i, l,n, ekb =   1  2   -1.1492706850000001
+          PSEUDO_TM: i, l,n, ekb =   2  1   -1.3319549945000000
+
+    Simulation cell dimensions:            15.3841 a0 x            18.1561 a0 x            16.4122 a0
+
+    Simulation cell volume:            4584.178023 a0**3
+
+      Atomic coordinates (a0)
+         Atom         X         Y         Z  Species
+            1    7.8138    9.0153    8.8533        2
+            2    7.5589   10.5972    7.5589        1
+            3    7.8251    7.5589    7.8065        1
+        Number of processor groups for k-point parallelisation:     1
+
+WARNING: matrix size is a prime number      17
+
+        Block size (row, col):    32   32
+        Proc grid (row, col):     1    1
+        Number of Kpoints:    1
+
+    Default k-point sampling of Gamma point only
+         All    1 Kpoints in fractional coordinates: 
+            1       0.000000       0.000000       0.000000       1.000
+          Value of kT used for smearing:   0.001000Ha
+          Partitioning method:  1
+          Partitioning using Hilbert curves
+          ---------------------------------
+
+          checking if total number of partitions >= number of procs...           PASS
+          checking if number of occupied partitions >= number of procs...           PASS
+          checking if total N atoms in partitions == N atoms in cell...           PASS
+          checking if total N support fns in partitions == N sf in cell...           PASS
+          checking if atoms are correctly assigned to partitions...           PASS
+
+          Detected system type: bulk
+
+
+    This calculation includes non-local pseudopotentials,
+    with a maximum core radius of      6.72726398
+        Matrix S   has range     13.94179592
+        Matrix L   has range      1.00000000
+        Matrix H   has range     13.94179592
+        Matrix AP  has range     13.69816194
+        Matrix LS  has range     14.94179592
+        Matrix LH  has range     14.94179592
+        Matrix LSL has range     15.94179592
+        Matrix SLS has range     28.88359183
+        Matrix T   has range     13.66000000
+        Matrix TS  has range     27.60179592
+        Matrix TH  has range     27.60179592
+        Matrix TL  has range     14.66000000
+        Matrix PA  has range     13.69816194
+        Matrix LT  has range      1.00000000
+        Matrix SL  has range     14.94179592
+        Matrix TT  has range     13.66000000
+        Matrix HL  has range     14.94179592
+        Matrix X   has range      2.00000000
+        Matrix SX  has range      2.00000000
+
+    This job was run on  2026/10/05 at 18:38 +0900
+    Code was compiled on 2026/10/03 at 20:01 +0900
+    Version comment: Git Branch: develop; tag, hash: v1.6-1-g0fb0a448
+
+    Job title: H2O                                                                             
+    Job to be run: SQNM atomic relaxation
+
+    Ground state search:
+      Support functions represented with PAO basis
+      1:1 PAO to SF mapping
+      Non-spin-polarised electrons
+      Solving for the K matrix using diagonalisation 
+      Using order  0 Methfessel-Paxton smearing
+
+    Integration grid size:     64 x   80 x   72
+    Integration grid blocks:    4 x    4 x    4
+
+    Integration grid spacing:  0.240 a0 x 0.227 a0 x 0.228 a0
+
+    Number of species:  2
+    --------------------------------------------------------
+    |   #  mass (au)  Charge (e)  SF Rad (a0)  NSF  Label  |
+    --------------------------------------------------------
+    |   1      1.008       1.000        6.971    4  H      |
+    |   2     15.999       6.000        5.288    9  O      |
+    --------------------------------------------------------
+          SCF tolerance:                0.100E-06
+          SCF iterations:                50
+    Hamann (ONCVPSP) pseudopotential will be used. 
+
+    The calculation will be performed on     1 process
+
+    Using the default matrix multiplication kernel
+
+    The functional used will be GGA PBE96      
+
+
+           radial cut-off to be used is taken to be max PAO cut-off radius for this species:    6.727264
+
+           greatest ang. mom. for making density from PAOs:  1
+
+           radial cut-off to be used is taken to be max PAO cut-off radius for this species:    4.914330
+
+           greatest ang. mom. for making density from PAOs:  2
+    Minimum blocs/proc is     5760. Maximum blocs/proc is     5760
+    set_atom_dens: In set_atomic_density, electrons :       8.000000000000
+
+    Screened ion int: energy:     -13.398816836507 Ha
+
+
+    sqnm: starting SQNM atomic relaxation
+    sqnm: Tolerance:   0.0010 Ha/a0 Maximum steps:  100
+      PulayMixSC: Starting Pulay mixing, A_up =  0.500 A_dn =  0.500
+      PulayMixSC: Spin non-polarised calculation.
+          Proc:     0 findFermi_fixspin: Warning! Diag.NElecLess >= total number of electrons for spin channel  1
+             setting it equal to number of electrons, but this is slow and you may want to change it to something smaller.
+          Harris-Foulkes Energy            :       -17.679107720868618 Ha
+      PulayMixSC: Pulay iteration     1 residual:              0.20801E-01
+          Harris-Foulkes Energy            :       -17.639044064498865 Ha
+      PulayMixSC: Pulay iteration     2 residual:              0.12076E-01
+          Harris-Foulkes Energy            :       -17.633967276576961 Ha
+      PulayMixSC: Pulay iteration     3 residual:              0.47389E-02
+          Harris-Foulkes Energy            :       -17.633433381547889 Ha
+      PulayMixSC: Pulay iteration     4 residual:              0.52972E-03
+          Harris-Foulkes Energy            :       -17.633409655679866 Ha
+      PulayMixSC: Pulay iteration     5 residual:              0.13694E-03
+          Harris-Foulkes Energy            :       -17.633408150956683 Ha
+      PulayMixSC: Pulay iteration     6 residual:              0.30045E-04
+          Harris-Foulkes Energy            :       -17.633408091028642 Ha
+      PulayMixSC: Pulay iteration     7 residual:              0.20924E-05
+          Harris-Foulkes Energy            :       -17.633408090562682 Ha
+      PulayMixSC: Pulay iteration     8 residual:              0.22523E-06
+          Harris-Foulkes Energy            :       -17.633408090557012 Ha
+      PulayMixSC: Pulay iteration     9 residual:              0.89179E-07
+      PulayMixSC: Reached SCF tolerance of  0.89179E-07 after      9 iterations
+      | Number of electrons      =         8.000003
+      |* Harris-Foulkes energy   =       -17.633408090557012 Ha
+      |* DFT total energy        =       -17.633408090553978 Ha
+
+      force: Forces on atoms (Ha/a0)
+      force:  Atom   X              Y              Z
+      force:     1  -0.0048178091   0.0988409791   0.0321513011
+      force:     2   0.0051078607  -0.0370618647   0.0222061394
+      force:     3  -0.0003529188  -0.0591766990  -0.0513472258
+
+      force: Maximum force :        0.09884098(Ha/a0) on atom         1 in y direction
+      force: Force Residual:        0.07928385 Ha/a0
+      force: Total stress:            -0.01690925       -0.18699146       -0.16529979 GPa
+      force: Average pressure:      0.12306684 GPa
+
+      get_E_and_F: Change in energy during last step of electronic optimisation:  0.56701E-11
+
+    GeomOpt - Iter:    0 MaxF:   0.09884098 Ha/a0 E:     -17.63340809 Ha dE:     0.00000000 Ha
+
+      back_lm: Initial energy is       -17.633408 Ha
+      PulayMixSC: Starting Pulay mixing, A_up =  0.500 A_dn =  0.500
+      PulayMixSC: Spin non-polarised calculation.
+          Harris-Foulkes Energy            :       -17.642570214998322 Ha
+      PulayMixSC: Pulay iteration     1 residual:              0.30889E-02
+          Harris-Foulkes Energy            :       -17.641759902345672 Ha
+      PulayMixSC: Pulay iteration     2 residual:              0.10246E-02
+          Harris-Foulkes Energy            :       -17.641692777897649 Ha
+      PulayMixSC: Pulay iteration     3 residual:              0.32781E-03
+          Harris-Foulkes Energy            :       -17.641687883342438 Ha
+      PulayMixSC: Pulay iteration     4 residual:              0.85016E-04
+          Harris-Foulkes Energy            :       -17.641687808809159 Ha
+      PulayMixSC: Pulay iteration     5 residual:              0.85318E-05
+          Harris-Foulkes Energy            :       -17.641687807602100 Ha
+      PulayMixSC: Pulay iteration     6 residual:              0.80169E-06
+          Harris-Foulkes Energy            :       -17.641687807585011 Ha
+      PulayMixSC: Pulay iteration     7 residual:              0.28533E-06
+          Harris-Foulkes Energy            :       -17.641687807585114 Ha
+      PulayMixSC: Pulay iteration     8 residual:              0.30590E-07
+      PulayMixSC: Reached SCF tolerance of  0.30590E-07 after      8 iterations
+      | Number of electrons      =         8.000002
+      |* Harris-Foulkes energy   =       -17.641687807585114 Ha
+      |* DFT total energy        =       -17.641687807584521 Ha
+      get_E_and_F: Change in energy during last step of electronic optimisation: -0.10303E-12
+
+      force: Forces on atoms (Ha/a0)
+      force:  Atom   X              Y              Z
+      force:     1  -0.0006916388  -0.0052225678  -0.0034355516
+      force:     2   0.0008328862  -0.0088787232   0.0017467786
+      force:     3  -0.0005806519   0.0112239904   0.0023810672
+
+      force: Maximum force :        0.01122399(Ha/a0) on atom         3 in y direction
+      force: Force Residual:        0.00920358 Ha/a0
+      force: Total stress:            -0.02648200        0.18850292        0.02386020 GPa
+      force: Average pressure:     -0.06196037 GPa
+
+      back_lm: Exit after    1 iterations with energy       -17.641688 Ha
+
+    Simulation cell dimensions:            15.3841 a0 x            18.1561 a0 x            16.4122 a0
+
+    Simulation cell volume:            4584.178023 a0**3
+
+      Atomic coordinates (a0)
+         Atom         X         Y         Z  Species
+            1    7.8089    9.1142    8.8855        2
+            2    7.5640   10.5602    7.5811        1
+            3    7.8248    7.4997    7.7552        1
+    sqnm: search direction has magnitude          0.00918983
+
+    GeomOpt - Iter:    1 MaxF:   0.01122399 Ha/a0 E:     -17.64168781 Ha dE:    -0.00827972 Ha
+
+    Force Residual:              0.00920358 Ha/a0
+    Maximum force:               0.01122399 Ha/a0
+    Force tolerance:             0.00100000 Ha/a0
+    Energy change:              -0.00827972 Ha
+      single_step: initial energy is       -17.641688 Ha
+      PulayMixSC: Starting Pulay mixing, A_up =  0.500 A_dn =  0.500
+      PulayMixSC: Spin non-polarised calculation.
+          Harris-Foulkes Energy            :       -17.641889853931183 Ha
+      PulayMixSC: Pulay iteration     1 residual:              0.31573E-03
+          Harris-Foulkes Energy            :       -17.641882966242243 Ha
+      PulayMixSC: Pulay iteration     2 residual:              0.14171E-03
+          Harris-Foulkes Energy            :       -17.641881632957446 Ha
+      PulayMixSC: Pulay iteration     3 residual:              0.36091E-04
+          Harris-Foulkes Energy            :       -17.641881583359215 Ha
+      PulayMixSC: Pulay iteration     4 residual:              0.56109E-05
+          Harris-Foulkes Energy            :       -17.641881581985743 Ha
+      PulayMixSC: Pulay iteration     5 residual:              0.56320E-06
+          Harris-Foulkes Energy            :       -17.641881581980208 Ha
+      PulayMixSC: Pulay iteration     6 residual:              0.83085E-07
+      PulayMixSC: Reached SCF tolerance of  0.83085E-07 after      6 iterations
+      | Number of electrons      =         8.000002
+      |* Harris-Foulkes energy   =       -17.641881581980208 Ha
+      |* DFT total energy        =       -17.641881581979099 Ha
+      get_E_and_F: Change in energy during last step of electronic optimisation:  0.55351E-11
+
+      force: Forces on atoms (Ha/a0)
+      force:  Atom   X              Y              Z
+      force:     1  -0.0005771479  -0.0015056071   0.0013285368
+      force:     2   0.0005707881  -0.0070124552   0.0005609219
+      force:     3  -0.0004891312   0.0059985283  -0.0008700147
+
+      force: Maximum force :        0.00701246(Ha/a0) on atom         2 in y direction
+      force: Force Residual:        0.00551236 Ha/a0
+      force: Total stress:            -0.02703894        0.11600240       -0.00913266 GPa
+      force: Average pressure:     -0.02661027 GPa
+
+
+    Simulation cell dimensions:            15.3841 a0 x            18.1561 a0 x            16.4122 a0
+
+    Simulation cell volume:            4584.178023 a0**3
+
+      Atomic coordinates (a0)
+         Atom         X         Y         Z  Species
+            1    7.8083    9.1090    8.8821        2
+            2    7.5648   10.5513    7.5829        1
+            3    7.8242    7.5109    7.7575        1
+    sqnm: search direction has magnitude          0.01312549
+
+    GeomOpt - Iter:    2 MaxF:   0.00701246 Ha/a0 E:     -17.64188158 Ha dE:    -0.00019377 Ha
+
+    Force Residual:              0.00551236 Ha/a0
+    Maximum force:               0.00701246 Ha/a0
+    Force tolerance:             0.00100000 Ha/a0
+    Energy change:              -0.00019377 Ha
+      single_step: initial energy is       -17.641882 Ha
+      PulayMixSC: Starting Pulay mixing, A_up =  0.500 A_dn =  0.500
+      PulayMixSC: Spin non-polarised calculation.
+          Harris-Foulkes Energy            :       -17.642025162377351 Ha
+      PulayMixSC: Pulay iteration     1 residual:              0.27727E-03
+          Harris-Foulkes Energy            :       -17.642020057001510 Ha
+      PulayMixSC: Pulay iteration     2 residual:              0.12302E-03
+          Harris-Foulkes Energy            :       -17.642019166372634 Ha
+      PulayMixSC: Pulay iteration     3 residual:              0.43809E-04
+          Harris-Foulkes Energy            :       -17.642019060090320 Ha
+      PulayMixSC: Pulay iteration     4 residual:              0.62522E-05
+          Harris-Foulkes Energy            :       -17.642019057895713 Ha
+      PulayMixSC: Pulay iteration     5 residual:              0.44360E-06
+          Harris-Foulkes Energy            :       -17.642019057889602 Ha
+      PulayMixSC: Pulay iteration     6 residual:              0.11084E-06
+          Harris-Foulkes Energy            :       -17.642019057888291 Ha
+      PulayMixSC: Pulay iteration     7 residual:              0.16936E-07
+      PulayMixSC: Reached SCF tolerance of  0.16936E-07 after      7 iterations
+      | Number of electrons      =         8.000002
+      |* Harris-Foulkes energy   =       -17.642019057888291 Ha
+      |* DFT total energy        =       -17.642019057888241 Ha
+      get_E_and_F: Change in energy during last step of electronic optimisation:  0.13110E-11
+
+      force: Forces on atoms (Ha/a0)
+      force:  Atom   X              Y              Z
+      force:     1  -0.0001682379  -0.0021192967   0.0061076190
+      force:     2  -0.0001150988  -0.0020682492  -0.0025204475
+      force:     3  -0.0003374985   0.0019332551  -0.0025650422
+
+      force: Maximum force :        0.00610762(Ha/a0) on atom         1 in z direction
+      force: Force Residual:        0.00457883 Ha/a0
+      force: Total stress:            -0.02810656        0.02786256       -0.04687685 GPa
+      force: Average pressure:      0.01570695 GPa
+
+
+    Simulation cell dimensions:            15.3841 a0 x            18.1561 a0 x            16.4122 a0
+
+    Simulation cell volume:            4584.178023 a0**3
+
+      Atomic coordinates (a0)
+         Atom         X         Y         Z  Species
+            1    7.8068    9.1077    8.8821        2
+            2    7.5665   10.5337    7.5862        1
+            3    7.8231    7.5246    7.7561        1
+    sqnm: search direction has magnitude          0.01312374
+
+    GeomOpt - Iter:    3 MaxF:   0.00610762 Ha/a0 E:     -17.64201906 Ha dE:    -0.00013748 Ha
+
+    Force Residual:              0.00457883 Ha/a0
+    Maximum force:               0.00610762 Ha/a0
+    Force tolerance:             0.00100000 Ha/a0
+    Energy change:              -0.00013748 Ha
+      single_step: initial energy is       -17.642019 Ha
+      PulayMixSC: Starting Pulay mixing, A_up =  0.500 A_dn =  0.500
+      PulayMixSC: Spin non-polarised calculation.
+          Harris-Foulkes Energy            :       -17.642135747103595 Ha
+      PulayMixSC: Pulay iteration     1 residual:              0.68908E-03
+          Harris-Foulkes Energy            :       -17.642102587078934 Ha
+      PulayMixSC: Pulay iteration     2 residual:              0.31793E-03
+          Harris-Foulkes Energy            :       -17.642095267185631 Ha
+      PulayMixSC: Pulay iteration     3 residual:              0.66345E-04
+          Harris-Foulkes Energy            :       -17.642095140702281 Ha
+      PulayMixSC: Pulay iteration     4 residual:              0.76803E-05
+          Harris-Foulkes Energy            :       -17.642095138285882 Ha
+      PulayMixSC: Pulay iteration     5 residual:              0.95870E-06
+          Harris-Foulkes Energy            :       -17.642095138299581 Ha
+      PulayMixSC: Pulay iteration     6 residual:              0.14038E-06
+          Harris-Foulkes Energy            :       -17.642095138298558 Ha
+      PulayMixSC: Pulay iteration     7 residual:              0.11048E-07
+      PulayMixSC: Reached SCF tolerance of  0.11048E-07 after      7 iterations
+      | Number of electrons      =         8.000002
+      |* Harris-Foulkes energy   =       -17.642095138298558 Ha
+      |* DFT total energy        =       -17.642095138298668 Ha
+      get_E_and_F: Change in energy during last step of electronic optimisation:  0.10232E-11
+
+      force: Forces on atoms (Ha/a0)
+      force:  Atom   X              Y              Z
+      force:     1  -0.0009527863  -0.0019565275  -0.0031189006
+      force:     2   0.0004314998  -0.0040155266   0.0015283982
+      force:     3  -0.0001670210   0.0038625722   0.0008351315
+
+      force: Maximum force :        0.00401553(Ha/a0) on atom         2 in y direction
+      force: Force Residual:        0.00403133 Ha/a0
+      force: Total stress:            -0.02730502        0.06482190        0.01045793 GPa
+      force: Average pressure:     -0.01599160 GPa
+
+
+    Simulation cell dimensions:            15.3841 a0 x            18.1561 a0 x            16.4122 a0
+
+    Simulation cell volume:            4584.178023 a0**3
+
+      Atomic coordinates (a0)
+         Atom         X         Y         Z  Species
+            1    7.8062    9.1053    8.9002        2
+            2    7.5664   10.5264    7.5801        1
+            3    7.8222    7.5282    7.7474        1
+    sqnm: search direction has magnitude          0.01457527
+
+    GeomOpt - Iter:    4 MaxF:   0.00401553 Ha/a0 E:     -17.64209514 Ha dE:    -0.00007608 Ha
+
+    Force Residual:              0.00403133 Ha/a0
+    Maximum force:               0.00401553 Ha/a0
+    Force tolerance:             0.00100000 Ha/a0
+    Energy change:              -0.00007608 Ha
+      single_step: initial energy is       -17.642095 Ha
+      PulayMixSC: Starting Pulay mixing, A_up =  0.500 A_dn =  0.500
+      PulayMixSC: Spin non-polarised calculation.
+          Harris-Foulkes Energy            :       -17.642166337014025 Ha
+      PulayMixSC: Pulay iteration     1 residual:              0.21062E-03
+          Harris-Foulkes Energy            :       -17.642163103490891 Ha
+      PulayMixSC: Pulay iteration     2 residual:              0.87778E-04
+          Harris-Foulkes Energy            :       -17.642162696272987 Ha
+      PulayMixSC: Pulay iteration     3 residual:              0.34648E-04
+          Harris-Foulkes Energy            :       -17.642162615266422 Ha
+      PulayMixSC: Pulay iteration     4 residual:              0.81175E-05
+          Harris-Foulkes Energy            :       -17.642162611617071 Ha
+      PulayMixSC: Pulay iteration     5 residual:              0.51746E-06
+          Harris-Foulkes Energy            :       -17.642162611606686 Ha
+      PulayMixSC: Pulay iteration     6 residual:              0.36764E-07
+      PulayMixSC: Reached SCF tolerance of  0.36764E-07 after      6 iterations
+      | Number of electrons      =         8.000002
+      |* Harris-Foulkes energy   =       -17.642162611606686 Ha
+      |* DFT total energy        =       -17.642162611607176 Ha
+      get_E_and_F: Change in energy during last step of electronic optimisation:  0.10385E-10
+
+      force: Forces on atoms (Ha/a0)
+      force:  Atom   X              Y              Z
+      force:     1  -0.0008532756  -0.0013126899  -0.0001120493
+      force:     2  -0.0000635363   0.0000804983  -0.0002871893
+      force:     3   0.0000304055  -0.0004692890  -0.0006451836
+
+      force: Maximum force :        0.00131269(Ha/a0) on atom         1 in y direction
+      force: Force Residual:        0.00103186 Ha/a0
+      force: Total stress:            -0.02804061       -0.01674864       -0.01589483 GPa
+      force: Average pressure:      0.02022803 GPa
+
+
+    Simulation cell dimensions:            15.3841 a0 x            18.1561 a0 x            16.4122 a0
+
+    Simulation cell volume:            4584.178023 a0**3
+
+      Atomic coordinates (a0)
+         Atom         X         Y         Z  Species
+            1    7.8037    9.1014    8.9036        2
+            2    7.5679   10.5071    7.5819        1
+            3    7.8209    7.5429    7.7439        1
+    sqnm: search direction has magnitude          0.00420299
+
+    GeomOpt - Iter:    5 MaxF:   0.00131269 Ha/a0 E:     -17.64216261 Ha dE:    -0.00006747 Ha
+
+    Force Residual:              0.00103186 Ha/a0
+    Maximum force:               0.00131269 Ha/a0
+    Force tolerance:             0.00100000 Ha/a0
+    Energy change:              -0.00006747 Ha
+      single_step: initial energy is       -17.642163 Ha
+      PulayMixSC: Starting Pulay mixing, A_up =  0.500 A_dn =  0.500
+      PulayMixSC: Spin non-polarised calculation.
+          Harris-Foulkes Energy            :       -17.642173970559682 Ha
+      PulayMixSC: Pulay iteration     1 residual:              0.66275E-04
+          Harris-Foulkes Energy            :       -17.642173748362005 Ha
+      PulayMixSC: Pulay iteration     2 residual:              0.29602E-04
+          Harris-Foulkes Energy            :       -17.642173706367487 Ha
+      PulayMixSC: Pulay iteration     3 residual:              0.11829E-04
+          Harris-Foulkes Energy            :       -17.642173701226643 Ha
+      PulayMixSC: Pulay iteration     4 residual:              0.96421E-06
+          Harris-Foulkes Energy            :       -17.642173701196967 Ha
+      PulayMixSC: Pulay iteration     5 residual:              0.22305E-06
+          Harris-Foulkes Energy            :       -17.642173701197716 Ha
+      PulayMixSC: Pulay iteration     6 residual:              0.23314E-07
+      PulayMixSC: Reached SCF tolerance of  0.23314E-07 after      6 iterations
+      | Number of electrons      =         8.000002
+      |* Harris-Foulkes energy   =       -17.642173701197716 Ha
+      |* DFT total energy        =       -17.642173701197873 Ha
+      get_E_and_F: Change in energy during last step of electronic optimisation: -0.74962E-12
+
+      force: Forces on atoms (Ha/a0)
+      force:  Atom   X              Y              Z
+      force:     1  -0.0012292305  -0.0011110317  -0.0008547488
+      force:     2   0.0000133527  -0.0004433177   0.0001359498
+      force:     3   0.0000186621   0.0000697028  -0.0002976238
+
+      force: Maximum force :        0.00122923(Ha/a0) on atom         1 in x direction
+      force: Force Residual:        0.00112324 Ha/a0
+      force: Total stress:            -0.02784342       -0.00641442       -0.00966070 GPa
+      force: Average pressure:      0.01463952 GPa
+
+
+    Simulation cell dimensions:            15.3841 a0 x            18.1561 a0 x            16.4122 a0
+
+    Simulation cell volume:            4584.178023 a0**3
+
+      Atomic coordinates (a0)
+         Atom         X         Y         Z  Species
+            1    7.8000    9.0978    8.9030        2
+            2    7.5678   10.5067    7.5814        1
+            3    7.8211    7.5395    7.7402        1
+    sqnm: search direction has magnitude          0.01903565
+
+    GeomOpt - Iter:    6 MaxF:   0.00122923 Ha/a0 E:     -17.64217370 Ha dE:    -0.00001109 Ha
+
+    Force Residual:              0.00112324 Ha/a0
+    Maximum force:               0.00122923 Ha/a0
+    Force tolerance:             0.00100000 Ha/a0
+    Energy change:              -0.00001109 Ha
+      single_step: initial energy is       -17.642174 Ha
+      PulayMixSC: Starting Pulay mixing, A_up =  0.500 A_dn =  0.500
+      PulayMixSC: Spin non-polarised calculation.
+          Harris-Foulkes Energy            :       -17.642224937134085 Ha
+      PulayMixSC: Pulay iteration     1 residual:              0.22071E-03
+          Harris-Foulkes Energy            :       -17.642223273874446 Ha
+      PulayMixSC: Pulay iteration     2 residual:              0.93931E-04
+          Harris-Foulkes Energy            :       -17.642223001838666 Ha
+      PulayMixSC: Pulay iteration     3 residual:              0.10498E-04
+          Harris-Foulkes Energy            :       -17.642222997594150 Ha
+      PulayMixSC: Pulay iteration     4 residual:              0.39072E-05
+          Harris-Foulkes Energy            :       -17.642222996919912 Ha
+      PulayMixSC: Pulay iteration     5 residual:              0.10441E-05
+          Harris-Foulkes Energy            :       -17.642222996922015 Ha
+      PulayMixSC: Pulay iteration     6 residual:              0.11293E-06
+          Harris-Foulkes Energy            :       -17.642222996921962 Ha
+      PulayMixSC: Pulay iteration     7 residual:              0.35879E-07
+      PulayMixSC: Reached SCF tolerance of  0.35879E-07 after      7 iterations
+      | Number of electrons      =         8.000002
+      |* Harris-Foulkes energy   =       -17.642222996921962 Ha
+      |* DFT total energy        =       -17.642222996921873 Ha
+      get_E_and_F: Change in energy during last step of electronic optimisation:  0.53291E-13
+
+      force: Forces on atoms (Ha/a0)
+      force:  Atom   X              Y              Z
+      force:     1  -0.0011269041  -0.0001038011  -0.0000537105
+      force:     2  -0.0000419191  -0.0001369816  -0.0001103394
+      force:     3   0.0000044792   0.0000009799  -0.0002777099
+
+      force: Maximum force :        0.00112690(Ha/a0) on atom         1 in x direction
+      force: Force Residual:        0.00068152 Ha/a0
+      force: Total stress:            -0.02516957       -0.00899270       -0.01094203 GPa
+      force: Average pressure:      0.01503477 GPa
+
+
+    Simulation cell dimensions:            15.3841 a0 x            18.1561 a0 x            16.4122 a0
+
+    Simulation cell volume:            4584.178023 a0**3
+
+      Atomic coordinates (a0)
+         Atom         X         Y         Z  Species
+            1    7.7816    9.0807    8.8969        2
+            2    7.5679   10.4973    7.5818        1
+            3    7.8214    7.5300    7.7246        1
+    sqnm: search direction has magnitude          0.01536190
+
+    GeomOpt - Iter:    7 MaxF:   0.00112690 Ha/a0 E:     -17.64222300 Ha dE:    -0.00004930 Ha
+
+    Force Residual:              0.00068152 Ha/a0
+    Maximum force:               0.00112690 Ha/a0
+    Force tolerance:             0.00100000 Ha/a0
+    Energy change:              -0.00004930 Ha
+      single_step: initial energy is       -17.642223 Ha
+      PulayMixSC: Starting Pulay mixing, A_up =  0.500 A_dn =  0.500
+      PulayMixSC: Spin non-polarised calculation.
+          Harris-Foulkes Energy            :       -17.642248759913077 Ha
+      PulayMixSC: Pulay iteration     1 residual:              0.19477E-03
+          Harris-Foulkes Energy            :       -17.642247364530732 Ha
+      PulayMixSC: Pulay iteration     2 residual:              0.82635E-04
+          Harris-Foulkes Energy            :       -17.642247172453704 Ha
+      PulayMixSC: Pulay iteration     3 residual:              0.26925E-04
+          Harris-Foulkes Energy            :       -17.642247130211040 Ha
+      PulayMixSC: Pulay iteration     4 residual:              0.34734E-05
+          Harris-Foulkes Energy            :       -17.642247129877170 Ha
+      PulayMixSC: Pulay iteration     5 residual:              0.89525E-06
+          Harris-Foulkes Energy            :       -17.642247129882779 Ha
+      PulayMixSC: Pulay iteration     6 residual:              0.95238E-07
+      PulayMixSC: Reached SCF tolerance of  0.95238E-07 after      6 iterations
+      | Number of electrons      =         8.000003
+      |* Harris-Foulkes energy   =       -17.642247129882779 Ha
+      |* DFT total energy        =       -17.642247129882112 Ha
+      get_E_and_F: Change in energy during last step of electronic optimisation: -0.56097E-11
+
+      force: Forces on atoms (Ha/a0)
+      force:  Atom   X              Y              Z
+      force:     1  -0.0021211959   0.0003537520  -0.0001388667
+      force:     2  -0.0000587404   0.0000786223  -0.0001098035
+      force:     3  -0.0000019730   0.0003538218   0.0002110285
+
+      force: Maximum force :        0.00212120(Ha/a0) on atom         1 in x direction
+      force: Force Residual:        0.00126956 Ha/a0
+      force: Total stress:            -0.02114936       -0.00636785       -0.00629414 GPa
+      force: Average pressure:      0.01127045 GPa
+
+
+    Simulation cell dimensions:            15.3841 a0 x            18.1561 a0 x            16.4122 a0
+
+    Simulation cell volume:            4584.178023 a0**3
+
+      Atomic coordinates (a0)
+         Atom         X         Y         Z  Species
+            1    7.7658    9.0678    8.8934        2
+            2    7.5679   10.4896    7.5816        1
+            3    7.8216    7.5227    7.7117        1
+    sqnm: search direction has magnitude          0.00692580
+
+    GeomOpt - Iter:    8 MaxF:   0.00212120 Ha/a0 E:     -17.64224713 Ha dE:    -0.00002413 Ha
+
+    Force Residual:              0.00126956 Ha/a0
+    Maximum force:               0.00212120 Ha/a0
+    Force tolerance:             0.00100000 Ha/a0
+    Energy change:              -0.00002413 Ha
+      single_step: initial energy is       -17.642247 Ha
+      PulayMixSC: Starting Pulay mixing, A_up =  0.500 A_dn =  0.500
+      PulayMixSC: Spin non-polarised calculation.
+          Harris-Foulkes Energy            :       -17.642269560718184 Ha
+      PulayMixSC: Pulay iteration     1 residual:              0.12061E-03
+          Harris-Foulkes Energy            :       -17.642269002646383 Ha
+      PulayMixSC: Pulay iteration     2 residual:              0.51398E-04
+          Harris-Foulkes Energy            :       -17.642268921615525 Ha
+      PulayMixSC: Pulay iteration     3 residual:              0.58726E-05
+          Harris-Foulkes Energy            :       -17.642268919968203 Ha
+      PulayMixSC: Pulay iteration     4 residual:              0.19713E-05
+          Harris-Foulkes Energy            :       -17.642268919743309 Ha
+      PulayMixSC: Pulay iteration     5 residual:              0.48475E-06
+          Harris-Foulkes Energy            :       -17.642268919746996 Ha
+      PulayMixSC: Pulay iteration     6 residual:              0.44058E-07
+      PulayMixSC: Reached SCF tolerance of  0.44058E-07 after      6 iterations
+      | Number of electrons      =         8.000004
+      |* Harris-Foulkes energy   =       -17.642268919746996 Ha
+      |* DFT total energy        =       -17.642268919746876 Ha
+      get_E_and_F: Change in energy during last step of electronic optimisation: -0.36877E-11
+
+      force: Forces on atoms (Ha/a0)
+      force:  Atom   X              Y              Z
+      force:     1  -0.0021292913  -0.0007370532   0.0001916832
+      force:     2  -0.0001450638   0.0007452257  -0.0007091016
+      force:     3  -0.0000247805   0.0008685448   0.0006241384
+
+      force: Maximum force :        0.00212929(Ha/a0) on atom         1 in x direction
+      force: Force Residual:        0.00156393 Ha/a0
+      force: Total stress:            -0.01697790       -0.00655272       -0.00725045 GPa
+      force: Average pressure:      0.01026035 GPa
+
+
+    Simulation cell dimensions:            15.3841 a0 x            18.1561 a0 x            16.4122 a0
+
+    Simulation cell volume:            4584.178023 a0**3
+
+      Atomic coordinates (a0)
+         Atom         X         Y         Z  Species
+            1    7.7546    9.0666    8.8920        2
+            2    7.5677   10.4879    7.5813        1
+            3    7.8217    7.5213    7.7086        1
+    sqnm: search direction has magnitude          0.00674525
+
+    GeomOpt - Iter:    9 MaxF:   0.00212929 Ha/a0 E:     -17.64226892 Ha dE:    -0.00002179 Ha
+
+    Force Residual:              0.00156393 Ha/a0
+    Maximum force:               0.00212929 Ha/a0
+    Force tolerance:             0.00100000 Ha/a0
+    Energy change:              -0.00002179 Ha
+      single_step: initial energy is       -17.642269 Ha
+      PulayMixSC: Starting Pulay mixing, A_up =  0.500 A_dn =  0.500
+      PulayMixSC: Spin non-polarised calculation.
+          Harris-Foulkes Energy            :       -17.642296374504312 Ha
+      PulayMixSC: Pulay iteration     1 residual:              0.13322E-03
+          Harris-Foulkes Energy            :       -17.642295595611138 Ha
+      PulayMixSC: Pulay iteration     2 residual:              0.57487E-04
+          Harris-Foulkes Energy            :       -17.642295490125036 Ha
+      PulayMixSC: Pulay iteration     3 residual:              0.24193E-04
+          Harris-Foulkes Energy            :       -17.642295462266560 Ha
+      PulayMixSC: Pulay iteration     4 residual:              0.18576E-05
+          Harris-Foulkes Energy            :       -17.642295462121108 Ha
+      PulayMixSC: Pulay iteration     5 residual:              0.49605E-06
+          Harris-Foulkes Energy            :       -17.642295462126363 Ha
+      PulayMixSC: Pulay iteration     6 residual:              0.45210E-07
+      PulayMixSC: Reached SCF tolerance of  0.45210E-07 after      6 iterations
+      | Number of electrons      =         8.000004
+      |* Harris-Foulkes energy   =       -17.642295462126363 Ha
+      |* DFT total energy        =       -17.642295462125762 Ha
+      get_E_and_F: Change in energy during last step of electronic optimisation: -0.52545E-11
+
+      force: Forces on atoms (Ha/a0)
+      force:  Atom   X              Y              Z
+      force:     1  -0.0022354554   0.0004225428  -0.0007047649
+      force:     2  -0.0000321870  -0.0000948728   0.0001729910
+      force:     3  -0.0000079675   0.0005535029   0.0004925293
+
+      force: Maximum force :        0.00223546(Ha/a0) on atom         1 in x direction
+      force: Force Residual:        0.00144470 Ha/a0
+      force: Total stress:            -0.01276000       -0.00142078        0.00002693 GPa
+      force: Average pressure:      0.00471795 GPa
+
+
+    Simulation cell dimensions:            15.3841 a0 x            18.1561 a0 x            16.4122 a0
+
+    Simulation cell volume:            4584.178023 a0**3
+
+      Atomic coordinates (a0)
+         Atom         X         Y         Z  Species
+            1    7.7436    9.0664    8.8935        2
+            2    7.5671   10.4896    7.5789        1
+            3    7.8216    7.5232    7.7091        1
+    sqnm: search direction has magnitude          0.00843616
+
+    GeomOpt - Iter:   10 MaxF:   0.00223546 Ha/a0 E:     -17.64229546 Ha dE:    -0.00002654 Ha
+
+    Force Residual:              0.00144470 Ha/a0
+    Maximum force:               0.00223546 Ha/a0
+    Force tolerance:             0.00100000 Ha/a0
+    Energy change:              -0.00002654 Ha
+      single_step: initial energy is       -17.642295 Ha
+      PulayMixSC: Starting Pulay mixing, A_up =  0.500 A_dn =  0.500
+      PulayMixSC: Spin non-polarised calculation.
+          Harris-Foulkes Energy            :       -17.642310606189582 Ha
+      PulayMixSC: Pulay iteration     1 residual:              0.67653E-04
+          Harris-Foulkes Energy            :       -17.642310440334565 Ha
+      PulayMixSC: Pulay iteration     2 residual:              0.27201E-04
+          Harris-Foulkes Energy            :       -17.642310417619690 Ha
+      PulayMixSC: Pulay iteration     3 residual:              0.70177E-05
+          Harris-Foulkes Energy            :       -17.642310415063349 Ha
+      PulayMixSC: Pulay iteration     4 residual:              0.20084E-05
+          Harris-Foulkes Energy            :       -17.642310415006165 Ha
+      PulayMixSC: Pulay iteration     5 residual:              0.34356E-06
+          Harris-Foulkes Energy            :       -17.642310415003138 Ha
+      PulayMixSC: Pulay iteration     6 residual:              0.42563E-07
+      PulayMixSC: Reached SCF tolerance of  0.42563E-07 after      6 iterations
+      | Number of electrons      =         8.000004
+      |* Harris-Foulkes energy   =       -17.642310415003138 Ha
+      |* DFT total energy        =       -17.642310415002996 Ha
+      get_E_and_F: Change in energy during last step of electronic optimisation:  0.30269E-11
+
+      force: Forces on atoms (Ha/a0)
+      force:  Atom   X              Y              Z
+      force:     1  -0.0021748141  -0.0004499494  -0.0007049893
+      force:     2  -0.0000702521   0.0001940056  -0.0000532258
+      force:     3  -0.0000019334   0.0004607271   0.0004351660
+
+      force: Maximum force :        0.00217481(Ha/a0) on atom         1 in x direction
+      force: Force Residual:        0.00139956 Ha/a0
+      force: Total stress:            -0.01137028       -0.00495736       -0.00196599 GPa
+      force: Average pressure:      0.00609788 GPa
+
+
+    Simulation cell dimensions:            15.3841 a0 x            18.1561 a0 x            16.4122 a0
+
+    Simulation cell volume:            4584.178023 a0**3
+
+      Atomic coordinates (a0)
+         Atom         X         Y         Z  Species
+            1    7.7388    9.0751    8.8962        2
+            2    7.5666   10.4938    7.5775        1
+            3    7.8214    7.5292    7.7161        1
+    sqnm: search direction has magnitude          0.00287569
+
+    GeomOpt - Iter:   11 MaxF:   0.00217481 Ha/a0 E:     -17.64231042 Ha dE:    -0.00001495 Ha
+
+    Force Residual:              0.00139956 Ha/a0
+    Maximum force:               0.00217481 Ha/a0
+    Force tolerance:             0.00100000 Ha/a0
+    Energy change:              -0.00001495 Ha
+      single_step: initial energy is       -17.642310 Ha
+      PulayMixSC: Starting Pulay mixing, A_up =  0.500 A_dn =  0.500
+      PulayMixSC: Spin non-polarised calculation.
+          Harris-Foulkes Energy            :       -17.642320988050294 Ha
+      PulayMixSC: Pulay iteration     1 residual:              0.47878E-04
+          Harris-Foulkes Energy            :       -17.642320913015091 Ha
+      PulayMixSC: Pulay iteration     2 residual:              0.21135E-04
+          Harris-Foulkes Energy            :       -17.642320900462696 Ha
+      PulayMixSC: Pulay iteration     3 residual:              0.47610E-05
+          Harris-Foulkes Energy            :       -17.642320898871592 Ha
+      PulayMixSC: Pulay iteration     4 residual:              0.60846E-06
+          Harris-Foulkes Energy            :       -17.642320898859204 Ha
+      PulayMixSC: Pulay iteration     5 residual:              0.18319E-06
+          Harris-Foulkes Energy            :       -17.642320898860099 Ha
+      PulayMixSC: Pulay iteration     6 residual:              0.14945E-07
+      PulayMixSC: Reached SCF tolerance of  0.14945E-07 after      6 iterations
+      | Number of electrons      =         8.000004
+      |* Harris-Foulkes energy   =       -17.642320898860099 Ha
+      |* DFT total energy        =       -17.642320898860149 Ha
+      get_E_and_F: Change in energy during last step of electronic optimisation: -0.89528E-12
+
+      force: Forces on atoms (Ha/a0)
+      force:  Atom   X              Y              Z
+      force:     1  -0.0021039904  -0.0003972330  -0.0006169996
+      force:     2  -0.0000664357   0.0001421420  -0.0000439418
+      force:     3   0.0000005679   0.0003919693   0.0003467063
+
+      force: Maximum force :        0.00210399(Ha/a0) on atom         1 in x direction
+      force: Force Residual:        0.00132485 Ha/a0
+      force: Total stress:            -0.00995248       -0.00493042       -0.00215800 GPa
+      force: Average pressure:      0.00568030 GPa
+
+
+    Simulation cell dimensions:            15.3841 a0 x            18.1561 a0 x            16.4122 a0
+
+    Simulation cell volume:            4584.178023 a0**3
+
+      Atomic coordinates (a0)
+         Atom         X         Y         Z  Species
+            1    7.7342    9.0760    8.8961        2
+            2    7.5663   10.4948    7.5769        1
+            3    7.8214    7.5301    7.7169        1
+    sqnm: search direction has magnitude          0.00422907
+
+    GeomOpt - Iter:   12 MaxF:   0.00210399 Ha/a0 E:     -17.64232090 Ha dE:    -0.00001048 Ha
+
+    Force Residual:              0.00132485 Ha/a0
+    Maximum force:               0.00210399 Ha/a0
+    Force tolerance:             0.00100000 Ha/a0
+    Energy change:              -0.00001048 Ha
+      single_step: initial energy is       -17.642321 Ha
+      PulayMixSC: Starting Pulay mixing, A_up =  0.500 A_dn =  0.500
+      PulayMixSC: Spin non-polarised calculation.
+          Harris-Foulkes Energy            :       -17.642334722138461 Ha
+      PulayMixSC: Pulay iteration     1 residual:              0.10493E-03
+          Harris-Foulkes Energy            :       -17.642334120098347 Ha
+      PulayMixSC: Pulay iteration     2 residual:              0.46363E-04
+          Harris-Foulkes Energy            :       -17.642334011285833 Ha
+      PulayMixSC: Pulay iteration     3 residual:              0.17745E-04
+          Harris-Foulkes Energy            :       -17.642334000627237 Ha
+      PulayMixSC: Pulay iteration     4 residual:              0.12174E-05
+          Harris-Foulkes Energy            :       -17.642334000572141 Ha
+      PulayMixSC: Pulay iteration     5 residual:              0.31376E-06
+          Harris-Foulkes Energy            :       -17.642334000572863 Ha
+      PulayMixSC: Pulay iteration     6 residual:              0.31881E-07
+      PulayMixSC: Reached SCF tolerance of  0.31881E-07 after      6 iterations
+      | Number of electrons      =         8.000004
+      |* Harris-Foulkes energy   =       -17.642334000572863 Ha
+      |* DFT total energy        =       -17.642334000573261 Ha
+      get_E_and_F: Change in energy during last step of electronic optimisation: -0.72120E-12
+
+      force: Forces on atoms (Ha/a0)
+      force:  Atom   X              Y              Z
+      force:     1  -0.0019403390   0.0001934161   0.0004918911
+      force:     2  -0.0000824904   0.0002340803  -0.0002969392
+      force:     3   0.0000426787  -0.0003559132  -0.0003868128
+
+      force: Maximum force :        0.00194034(Ha/a0) on atom         1 in x direction
+      force: Force Residual:        0.00122095 Ha/a0
+      force: Total stress:            -0.00811077       -0.01286934       -0.00929964 GPa
+      force: Average pressure:      0.01009325 GPa
+
+
+    Simulation cell dimensions:            15.3841 a0 x            18.1561 a0 x            16.4122 a0
+
+    Simulation cell volume:            4584.178023 a0**3
+
+      Atomic coordinates (a0)
+         Atom         X         Y         Z  Species
+            1    7.7279    9.0769    8.8948        2
+            2    7.5661   10.4962    7.5766        1
+            3    7.8214    7.5320    7.7192        1
+    sqnm: search direction has magnitude          0.01321215
+
+    GeomOpt - Iter:   13 MaxF:   0.00194034 Ha/a0 E:     -17.64233400 Ha dE:    -0.00001310 Ha
+
+    Force Residual:              0.00122095 Ha/a0
+    Maximum force:               0.00194034 Ha/a0
+    Force tolerance:             0.00100000 Ha/a0
+    Energy change:              -0.00001310 Ha
+      single_step: initial energy is       -17.642334 Ha
+      PulayMixSC: Starting Pulay mixing, A_up =  0.500 A_dn =  0.500
+      PulayMixSC: Spin non-polarised calculation.
+          Harris-Foulkes Energy            :       -17.642366946724344 Ha
+      PulayMixSC: Pulay iteration     1 residual:              0.24764E-03
+          Harris-Foulkes Energy            :       -17.642364582184246 Ha
+      PulayMixSC: Pulay iteration     2 residual:              0.11076E-03
+          Harris-Foulkes Energy            :       -17.642364210121379 Ha
+      PulayMixSC: Pulay iteration     3 residual:              0.45723E-04
+          Harris-Foulkes Energy            :       -17.642364104422821 Ha
+      PulayMixSC: Pulay iteration     4 residual:              0.30832E-05
+          Harris-Foulkes Energy            :       -17.642364104054618 Ha
+      PulayMixSC: Pulay iteration     5 residual:              0.80259E-06
+          Harris-Foulkes Energy            :       -17.642364104065049 Ha
+      PulayMixSC: Pulay iteration     6 residual:              0.37927E-07
+      PulayMixSC: Reached SCF tolerance of  0.37927E-07 after      6 iterations
+      | Number of electrons      =         8.000004
+      |* Harris-Foulkes energy   =       -17.642364104065049 Ha
+      |* DFT total energy        =       -17.642364104065145 Ha
+      get_E_and_F: Change in energy during last step of electronic optimisation: -0.10431E-10
+
+      force: Forces on atoms (Ha/a0)
+      force:  Atom   X              Y              Z
+      force:     1  -0.0008249487  -0.0004822276  -0.0006566006
+      force:     2  -0.0000954570   0.0005712566  -0.0000986807
+      force:     3   0.0000509542  -0.0001348328   0.0002374094
+
+      force: Maximum force :        0.00082495(Ha/a0) on atom         1 in x direction
+      force: Force Residual:        0.00076736 Ha/a0
+      force: Total stress:            -0.00311341       -0.01289395       -0.00200696 GPa
+      force: Average pressure:      0.00600477 GPa
+
+
+    Simulation cell dimensions:            15.3841 a0 x            18.1561 a0 x            16.4122 a0
+
+    Simulation cell volume:            4584.178023 a0**3
+
+      Atomic coordinates (a0)
+         Atom         X         Y         Z  Species
+            1    7.7058    9.0786    8.8981        2
+            2    7.5656   10.4949    7.5741        1
+            3    7.8212    7.5355    7.7196        1
+    sqnm: search direction has magnitude          0.00836412
+
+    GeomOpt - Iter:   14 MaxF:   0.00082495 Ha/a0 E:     -17.64236410 Ha dE:    -0.00003010 Ha
+
+    Force Residual:              0.00076736 Ha/a0
+    Maximum force:               0.00082495 Ha/a0
+    Force tolerance:             0.00100000 Ha/a0
+    Energy change:              -0.00003010 Ha
+
+    GeomOpt converged in   14 iterations
+    sqnm: maximum force below threshold:      0.00082 Ha/a0
+
+    BIBLIOGRAPHY: Please consider citing the following references in the conquest.bib file
+
+    CONQUEST:         Bowler2002pt, Miyazaki2004, Nakata2020
+    Basis:            Bowler2019
+    DM:               Bowler:2006xr
+    Pseudopotentials: Hamann2013, Bowler2019
+    XC functional:    Perdew1996
+
+    Warnings written to file Conquest_warnings; please check
+
+    Max total mem use is            180.009 MB
+
+    Total run time was:              38.699 seconds

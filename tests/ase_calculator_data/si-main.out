@@ -1,0 +1,145 @@
+    ________________________________________________________________________
+                                                                            
+                                    CONQUEST                                
+                                                                            
+                Concurrent Order N QUantum Electronic STructure             
+    ________________________________________________________________________
+                                                                            
+     Conquest lead developers:                                              
+      D.R.Bowler (UCL, NIMS), T.Miyazaki (NIMS), A.Nakata (NIMS),           
+      L. Truflandier (U. Bordeaux)                                          
+                                                                            
+     Developers:                                                            
+      M.Arita (NIMS), J.S.Baker (UCL), V.Brazdova (UCL), R.Choudhury (UCL), 
+      S.Y.Mujahed (UCL), J.T.Poulton (UCL), Z.Raza (NIMS), A.Sena (UCL),    
+      U.Terranova (UCL), L.Tong (UCL), A.Torralba (NIMS)                    
+                                                                            
+     Early development:                                                     
+      I.J.Bush (STFC), C.M.Goringe (Keele), E.H.Hernandez (Keele)           
+                                                                            
+     Original inspiration and project oversight:                            
+      M.J.Gillan (Keele, UCL)                                               
+    ________________________________________________________________________
+
+    Simulation cell dimensions:            10.2612 a0 x            10.2612 a0 x            10.2612 a0
+
+    Simulation cell volume:            1080.428646 a0**3
+
+      Atomic coordinates (a0)
+         Atom         X         Y         Z  Species
+            1    0.2135    0.2589    0.3269        1
+            2    2.7788    2.8242    2.8922        1
+            3    0.2135    5.3895    5.4575        1
+            4    2.7788    7.9548    8.0228        1
+            5    5.3441    0.2589    5.4575        1
+            6    7.9094    2.8242    8.0228        1
+            7    5.3441    5.3895    0.3269        1
+            8    7.9094    7.9548    2.8922        1
+
+         Monkhorst-Pack mesh:   2 x   2 x   2
+         Monkhorst-Pack mesh shift:     0.000000   0.000000   0.000000
+
+    This calculation includes non-local pseudopotentials,
+    with a maximum core radius of      7.03599865
+
+    This job was run on  2026/10/03 at 19:01 +0900
+    Code was compiled on 2026/08/25 at 17:44 +0900
+    Version comment: Git Branch: f-fix-ig-cover; tag, hash: v1.5-53-gead5c3b6
+
+    Job title: Si8                                                                             
+    Job to be run: static calculation
+
+    Ground state search:
+      Support functions represented with PAO basis
+      1:1 PAO to SF mapping
+      Non-spin-polarised electrons
+      Solving for the K matrix using diagonalisation 
+      Using Fermi-Dirac smearing
+
+    Integration grid size:     32 x   32 x   32
+
+    Integration grid spacing:  0.321 a0 x 0.321 a0 x 0.321 a0
+
+    Number of species:  1
+    --------------------------------------------------------
+    |   #  mass (au)  Charge (e)  SF Rad (a0)  NSF  Label  |
+    --------------------------------------------------------
+    |   1     28.085       4.000        7.375   13  Si     |
+    --------------------------------------------------------
+          SCF tolerance:                 0.00000010
+          SCF iterations:               100
+
+    The calculation will be performed on     1 process
+
+    Using the default matrix multiplication kernel
+    Using LibXC version:  7. 0. 0
+    Using the GGA functional Perdew, Burke & Ernzerhof SOL
+    Using the GGA functional Perdew, Burke & Ernzerhof SOL
+    set_atom_dens: In set_atomic_density, electrons :      32.000000000000
+    PulayMixSC: Starting Pulay mixing, A_up =  0.500 A_dn =  0.500
+    PulayMixSC: Spin non-polarised calculation.
+          Harris-Foulkes Energy            :       -33.815994687311736 Ha
+          Free Energy (E-TS)               :       -33.822619890611918 Ha
+    PulayMixSC: Pulay iteration     1 residual:              0.43155E-02
+          Harris-Foulkes Energy            :       -33.795363375201205 Ha
+          Free Energy (E-TS)               :       -33.803805201640870 Ha
+    PulayMixSC: Pulay iteration     2 residual:              0.18907E-02
+          Harris-Foulkes Energy            :       -33.791758156623111 Ha
+          Free Energy (E-TS)               :       -33.801480838815984 Ha
+    PulayMixSC: Pulay iteration     3 residual:              0.17427E-03
+          Harris-Foulkes Energy            :       -33.791718747355006 Ha
+          Free Energy (E-TS)               :       -33.801301585533025 Ha
+    PulayMixSC: Pulay iteration     4 residual:              0.39398E-05
+          Harris-Foulkes Energy            :       -33.791719470551023 Ha
+          Free Energy (E-TS)               :       -33.801296582055670 Ha
+    PulayMixSC: Pulay iteration     5 residual:              0.15253E-05
+          Harris-Foulkes Energy            :       -33.791719251978762 Ha
+          Free Energy (E-TS)               :       -33.801298024478093 Ha
+    PulayMixSC: Pulay iteration     6 residual:              0.10480E-07
+    PulayMixSC: Reached SCF tolerance of  0.10480E-07 after      6 iterations
+    Gap found.  VBM=    -0.21850 Ha CBM=    -0.13910 Ha Gap      0.07940 Ha
+    Indirect gap found; smallest direct gap is      0.07940 Ha at   0.15 -0.15  0.15 (1/a0)
+    VBM is at   0.1531 -0.1531 -0.1531 (1/a0)
+    CBM is at   0.1531  0.1531 -0.1531 (1/a0)
+    Fermi level=     -0.17880 Ha
+      | Number of electrons      =        32.040945
+      | GS Energy as E-(1/2)TS   =       -33.796508638228424 Ha
+      | Free Energy as E-TS      =       -33.801298024478093 Ha
+      |* Harris-Foulkes energy   =       -33.791719251978762 Ha
+      |* DFT total energy        =       -33.791719251978499 Ha
+
+    force: Forces on atoms (Ha/a0)
+    force:  Atom   X              Y              Z
+    force:     1   0.0000012779   0.0000708531  -0.0000670539
+    force:     2   0.0000161998   0.0000445281   0.0000380299
+    force:     3   0.0000012779   0.0000708531  -0.0000670539
+    force:     4   0.0000161998   0.0000445281   0.0000380299
+    force:     5   0.0000012779   0.0000708531  -0.0000670539
+    force:     6   0.0000161998   0.0000445281   0.0000380299
+    force:     7   0.0000012779   0.0000708531  -0.0000670539
+    force:     8   0.0000161998   0.0000445281   0.0000380299
+
+    force: Maximum force :        0.00007085(Ha/a0) on atom         7 in y direction
+    force: Force Residual:        0.00008127 Ha/a0
+    force: Total stress:            -1.45914595       -0.07832506        0.02010017 GPa
+                                    -0.07832506       -1.40222248        0.00018058    
+                                     0.02010017        0.00018058       -1.45737971    
+    force: Average pressure:      1.43958271 GPa
+
+    get_E_and_F: Change in energy during last step of electronic optimisation:  0.21857E-06
+
+    BIBLIOGRAPHY: Please consider citing the following references in the conquest.bib file
+
+    CONQUEST:         Bowler2002pt, Miyazaki2004, Nakata2020
+    Basis:            Bowler2019
+    DM:               Bowler:2006xr
+    Pseudopotentials: Hamann2013, Bowler2019
+
+    LibXC reference:  S. Lehtola, C. Steigemann, M. J.T. Oliveira, and M. A.L. Marques.,  SoftwareX 7, 1–5 (2018)                                                                                                           
+    XC references from LibXC:
+      J. P. Perdew, A. Ruzsinszky, G. I. Csonka, O. A. Vydrov, G. E. Scuseria, L. A. Constantin, X. Zhou, and K. Burke.,  Phys. Rev. Lett. 100, 136406 (2008)
+      J. P. Perdew, A. Ruzsinszky, G. I. Csonka, O. A. Vydrov, G. E. Scuseria, L. A. Constantin, X. Zhou, and K. Burke.,  Phys. Rev. Lett. 100, 136406 (2008)
+
+    Max total mem use is            250.323 MB
+
+    Total run time was:               3.607 seconds

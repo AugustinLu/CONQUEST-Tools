@@ -1,0 +1,6 @@
+{
+    "executable": "Conquest",
+    "mpi_command": "mpirun",
+    "default_mpi_processes": 4,
+    "default_omp_threads": 1
+}

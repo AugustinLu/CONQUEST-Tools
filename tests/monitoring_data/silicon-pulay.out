@@ -1,0 +1,201 @@
+    ________________________________________________________________________
+                                                                            
+                                    CONQUEST                                
+                                                                            
+                Concurrent Order N QUantum Electronic STructure             
+    ________________________________________________________________________
+                                                                            
+     Conquest lead developers:                                              
+      D.R.Bowler (UCL, NIMS), T.Miyazaki (NIMS), A.Nakata (NIMS),           
+      L. Truflandier (U. Bordeaux)                                          
+                                                                            
+     Developers:                                                            
+      M.Arita (NIMS), J.S.Baker (UCL), V.Brazdova (UCL), R.Choudhury (UCL), 
+      S.Y.Mujahed (UCL), J.T.Poulton (UCL), Z.Raza (NIMS), A.Sena (UCL),    
+      U.Terranova (UCL), L.Tong (UCL), A.Torralba (NIMS)                    
+                                                                            
+     Early development:                                                     
+      I.J.Bush (STFC), C.M.Goringe (Keele), E.H.Hernandez (Keele)           
+                                                                            
+     Original inspiration and project oversight:                            
+      M.J.Gillan (Keele, UCL)                                               
+    ________________________________________________________________________
+
+    Pulay relaxation superceded by SQNM; changing method.
+
+    Simulation cell dimensions:            10.3600 a0 x            10.3600 a0 x            10.3600 a0
+
+    Simulation cell volume:            1111.934656 a0**3
+
+      Atomic coordinates (a0)
+         Atom         X         Y         Z  Species
+            1   10.2794    0.1071    0.0967        1
+            2    5.1191    5.1789   10.3474        1
+            3    5.2177    0.0718    5.0790        1
+            4   10.2427    5.2635    5.1633        1
+            5    2.6552    2.4662    2.5764        1
+            6    7.8251    7.7026    2.7007        1
+            7    2.6898    7.6533    7.6520        1
+            8    7.7803    2.6992    7.7405        1
+
+WARNING: PaddingHmatrix is forced to be false
+
+
+         Monkhorst-Pack mesh:   2 x   2 x   2 gamma-centred
+
+    This calculation includes non-local pseudopotentials,
+    with a maximum core radius of      7.12043063
+
+    This job was run on  2026/12/14 at 21:09 +0900
+    Code was compiled on 2026/09/30 at 16:41 +0900
+    Version comment: Git Branch: develop; tag, hash: v1.6-1-g0fb0a448
+
+    Job title: Si8 rattled, relaxation                                                         
+    Job to be run: SQNM atomic relaxation
+
+    Ground state search:
+      Support functions represented with PAO basis
+      1:1 PAO to SF mapping
+      Non-spin-polarised electrons
+      Solving for the K matrix using diagonalisation 
+      Using Fermi-Dirac smearing
+
+    Integration grid size:     36 x   36 x   36
+
+    Integration grid spacing:  0.288 a0 x 0.288 a0 x 0.288 a0
+
+    Number of species:  1
+    --------------------------------------------------------
+    |   #  mass (au)  Charge (e)  SF Rad (a0)  NSF  Label  |
+    --------------------------------------------------------
+    |   1     28.086       4.000        7.482    9  Si     |
+    --------------------------------------------------------
+          SCF tolerance:                0.100E-06
+          SCF iterations:                50
+
+    The calculation will be performed on     4 processes
+
+    Using the default matrix multiplication kernel
+
+    The functional used will be GGA PBE96      
+
+    set_atom_dens: In set_atomic_density, electrons :      32.000000000000
+
+    sqnm: starting SQNM atomic relaxation
+    sqnm: Tolerance:   0.0005 Ha/a0 Maximum steps:   15
+      PulayMixSC: Reached SCF tolerance of  0.93833E-07 after      8 iterations
+    Fermi level=     -0.18038 Ha
+      | Number of electrons      =        32.000084
+      |* Harris-Foulkes energy   =       -33.661555845252785 Ha
+
+      force: Maximum force :        0.03564920(Ha/a0) on atom         4 in x direction
+      force: Force Residual:        0.03240295 Ha/a0
+      force: Total stress:            -5.91810434       -5.66607672       -5.87781972 GPa
+
+    GeomOpt - Iter:    0 MaxF:   0.03564920 Ha/a0 E:     -33.66155585 Ha dE:     0.00000000 Ha
+
+      PulayMixSC: Reached SCF tolerance of  0.62304E-07 after      7 iterations
+    Fermi level=     -0.18082 Ha
+      | Number of electrons      =        32.000078
+      |* Harris-Foulkes energy   =       -33.669030713753145 Ha
+
+      force: Maximum force :        0.02622100(Ha/a0) on atom         4 in x direction
+      force: Force Residual:        0.02460024 Ha/a0
+      force: Total stress:            -5.65030949       -5.49107317       -5.53832844 GPa
+      back_lm: Exit after    1 iterations with energy       -33.669031 Ha
+
+    GeomOpt - Iter:    1 MaxF:   0.02622100 Ha/a0 E:     -33.66903071 Ha dE:    -0.00747487 Ha
+
+      PulayMixSC: Reached SCF tolerance of  0.60792E-07 after      6 iterations
+    Fermi level=     -0.18131 Ha
+      | Number of electrons      =        32.000069
+      |* Harris-Foulkes energy   =       -33.672559071097133 Ha
+
+      force: Maximum force :        0.02073774(Ha/a0) on atom         7 in y direction
+      force: Force Residual:        0.01988018 Ha/a0
+      force: Total stress:            -5.46303729       -5.34929732       -5.37891294 GPa
+
+    GeomOpt - Iter:    2 MaxF:   0.02073774 Ha/a0 E:     -33.67255907 Ha dE:    -0.00352836 Ha
+
+      PulayMixSC: Reached SCF tolerance of  0.54549E-07 after      7 iterations
+    Gap found.  VBM=    -0.19613 Ha CBM=    -0.16914 Ha Gap      0.02699 Ha
+    Direct gap found at   0.0000  0.0000  0.0000 (1/a0)
+    Fermi level=     -0.18264 Ha
+      | Number of electrons      =        32.000043
+      |* Harris-Foulkes energy   =       -33.678914001524518 Ha
+
+      force: Maximum force :        0.00516844(Ha/a0) on atom         7 in z direction
+      force: Force Residual:        0.00517478 Ha/a0
+      force: Total stress:            -4.98341450       -4.97947133       -4.96719994 GPa
+
+    GeomOpt - Iter:    3 MaxF:   0.00516844 Ha/a0 E:     -33.67891400 Ha dE:    -0.00635493 Ha
+
+      PulayMixSC: Reached SCF tolerance of  0.66977E-07 after      5 iterations
+    Gap found.  VBM=    -0.19729 Ha CBM=    -0.16835 Ha Gap      0.02894 Ha
+    Direct gap found at   0.0000  0.0000  0.0000 (1/a0)
+    Fermi level=     -0.18282 Ha
+      | Number of electrons      =        32.000040
+      |* Harris-Foulkes energy   =       -33.679171862171941 Ha
+
+      force: Maximum force :        0.00303988(Ha/a0) on atom         3 in x direction
+      force: Force Residual:        0.00327371 Ha/a0
+      force: Total stress:            -4.94382410       -4.95633944       -4.93754025 GPa
+
+    GeomOpt - Iter:    4 MaxF:   0.00303988 Ha/a0 E:     -33.67917186 Ha dE:    -0.00025786 Ha
+
+      PulayMixSC: Reached SCF tolerance of  0.26745E-07 after      6 iterations
+    Gap found.  VBM=    -0.19809 Ha CBM=    -0.16688 Ha Gap      0.03121 Ha
+    Direct gap found at   0.0000  0.0000  0.0000 (1/a0)
+    Fermi level=     -0.18248 Ha
+      | Number of electrons      =        32.000036
+      |* Harris-Foulkes energy   =       -33.679361821391588 Ha
+
+      force: Maximum force :        0.00109010(Ha/a0) on atom         5 in z direction
+      force: Force Residual:        0.00087853 Ha/a0
+      force: Total stress:            -4.96902726       -4.95794502       -4.94245752 GPa
+
+    GeomOpt - Iter:    5 MaxF:   0.00109010 Ha/a0 E:     -33.67936182 Ha dE:    -0.00018996 Ha
+
+      PulayMixSC: Reached SCF tolerance of  0.19539E-07 after      5 iterations
+    Gap found.  VBM=    -0.19813 Ha CBM=    -0.16672 Ha Gap      0.03142 Ha
+    Direct gap found at   0.0000  0.0000  0.0000 (1/a0)
+    Fermi level=     -0.18242 Ha
+      | Number of electrons      =        32.000036
+      |* Harris-Foulkes energy   =       -33.679371591311288 Ha
+
+      force: Maximum force :        0.00066555(Ha/a0) on atom         6 in y direction
+      force: Force Residual:        0.00054466 Ha/a0
+      force: Total stress:            -4.96335771       -4.95996169       -4.94434302 GPa
+
+    GeomOpt - Iter:    6 MaxF:   0.00066555 Ha/a0 E:     -33.67937159 Ha dE:    -0.00000977 Ha
+
+      PulayMixSC: Reached SCF tolerance of  0.22224E-07 after      5 iterations
+    Gap found.  VBM=    -0.19814 Ha CBM=    -0.16655 Ha Gap      0.03159 Ha
+    Direct gap found at   0.0000  0.0000  0.0000 (1/a0)
+    Fermi level=     -0.18234 Ha
+      | Number of electrons      =        32.000036
+      |* Harris-Foulkes energy   =       -33.679376787908950 Ha
+
+      force: Maximum force :        0.00022903(Ha/a0) on atom         5 in y direction
+      force: Force Residual:        0.00017565 Ha/a0
+      force: Total stress:            -4.95756419       -4.96499432       -4.93450503 GPa
+
+    GeomOpt - Iter:    7 MaxF:   0.00022903 Ha/a0 E:     -33.67937679 Ha dE:    -0.00000520 Ha
+
+
+    GeomOpt converged in    7 iterations
+    sqnm: maximum force below threshold:      0.00023 Ha/a0
+
+    BIBLIOGRAPHY: Please consider citing the following references in the conquest.bib file
+
+    CONQUEST:         Bowler2002pt, Miyazaki2004, Nakata2020
+    Basis:            Bowler2019
+    DM:               Bowler:2006xr
+    Pseudopotentials: Hamann2013, Bowler2019
+    XC functional:    Perdew1996
+
+    Warnings written to file Conquest_warnings; please check
+
+    Max total mem use is             29.807 MB
+
+    Total run time was:               9.966 seconds

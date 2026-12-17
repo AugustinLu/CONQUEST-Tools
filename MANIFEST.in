@@ -1,0 +1,11 @@
+include AGENTS.md CHANGELOG.rst
+recursive-include docs *
+recursive-include examples *
+recursive-include tests *
+global-exclude __pycache__ *.py[cod] .DS_Store *-checkpoint.ipynb *.i00* *.previous
+prune docs/_build
+# Runs of the advanced tutorials, and the stamps of generated ion files,
+# which name local paths.
+prune docs/advanced/hybrid_relax/cq_runs_cg
+prune docs/advanced/hybrid_relax/cq_runs_sqnm
+global-exclude *.ion.input

@@ -1,0 +1,20 @@
+# Extra Python packages for the hybrid SevenNet + CONQUEST tutorials.
+# CONQUEST-tools does not depend on them; only these notebooks need them.
+#
+# 1. Install CONQUEST-tools from the root of this repository:   pip install .
+# 2. Install PyTorch, the build for your hardware (CPU, CUDA version, Apple):
+#      https://pytorch.org/get-started/locally/
+# 3. Then, from this folder:
+#      pip install -r requirements-hybrid.txt
+
+scipy
+pandas
+matplotlib
+jupyterlab
+
+# Machine-learned potential (tested with 0.13.0)
+sevenn~=0.13.0
+
+# Variable-cell SQNM (notebook 02 only). Not on PyPI: the PyPI package named "sqnm"
+# is an unrelated project. This installs vc-sqnm, which also imports as "sqnm".
+sqnm @ git+https://github.com/moritzgubler/vc-sqnm.git@4241692173cccb42a9ae05974bfd62285ec2cd7b#subdirectory=src/python

@@ -1,0 +1,189 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Tests (Python ${{ matrix.python }}${{ matrix.resolution == 'lowest-direct' && ', oldest dependencies' || '' }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.13', '3.15']
+        resolution: [highest]
+        include:
+          # The floors of pyproject.toml, each dependency at the oldest version
+          # it allows, on the oldest Python.
+          - python: '3.10'
+            resolution: lowest-direct
+    env:
+      MPLBACKEND: Agg
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTEST_QT_API: pyside6
+      QT_QPA_PLATFORM: xcb
+      QTWEBENGINE_DISABLE_SANDBOX: '1'
+      QTWEBENGINE_CHROMIUM_FLAGS: --disable-gpu
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install Qt display libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth libegl1 libgl1 libdbus-1-3 \
+            libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 \
+            libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-xinerama0 \
+            libxcb-xfixes0 libxcb-xinput0 libxcb-shape0
+      - name: Install package and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ "${{ matrix.resolution }}" = lowest-direct ]; then
+            python -m pip install uv
+            # Each floor exactly, even where a newer dependency of a dependency
+            # would rather pull it up.
+            python - > floors.txt <<'PY'
+          import re
+          text = open('pyproject.toml').read()
+          text = text[text.index('dependencies = ['):text.index('[project.scripts]')]
+          for name, version in re.findall(r'"([A-Za-z0-9_.-]+)>=([0-9][^"]*)"', text):
+              print(f'{name}=={version}')
+          PY
+            cat floors.txt
+            uv pip install --system --resolution lowest-direct -c floors.txt '.[test,symmetry]'
+          else
+            python -m pip install '.[test,symmetry]'
+          fi
+          python -m pip check
+          python -m pip list
+      - name: Verify installed package
+        working-directory: ${{ runner.temp }}
+        run: |
+          python - <<'PY'
+          from importlib.resources import files
+          import conquest_gui
+          import conquest_tools
+          from conquest_gui.gui import ConquestGUI
+          from conquest_tools import ConquestCalculator
+          from conquest_tools.io.bands import load_band_structure
+
+          assert (files('conquest_tools') / 'default_inputs.json').is_file()
+          assert (files('conquest_gui') / 'config.json.example').is_file()
+          assert conquest_gui.__version__ == conquest_tools.__version__
+          print(f'Installed CONQUEST-tools {conquest_tools.__version__}')
+          PY
+      - name: Verify Qt display
+        run: xvfb-run -a python -c 'from PySide6.QtWidgets import QApplication; app = QApplication([])'
+      - name: Run all tests
+        run: xvfb-run -a python -m pytest tests -q --durations=10 --junitxml=test-results/tests.xml
+      - name: Save test report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: test-results-python-${{ matrix.python }}-${{ matrix.resolution }}
+          path: test-results/tests.xml
+          if-no-files-found: ignore
+          retention-days: 7
+
+  calculator:
+    name: ASE calculator (ASE ${{ matrix.ase }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # A change in ASE's development branch is reported but does not block.
+    continue-on-error: ${{ matrix.ase == 'development' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - ase: '3.23.0'
+            python: '3.10'
+            requirement: ase==3.23.0
+          - ase: release
+            python: '3.13'
+            requirement: ase
+          - ase: development
+            python: '3.13'
+            requirement: ase @ git+https://gitlab.com/ase/ase.git
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install the calculator alone
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --no-deps .
+          python -m pip install pytest '${{ matrix.requirement }}'
+      - name: Verify the calculator needs no graphical dependency
+        working-directory: ${{ runner.temp }}
+        run: |
+          python - <<'PY'
+          import importlib.util
+          import sys
+
+          import ase
+          from ase.calculators.calculator import get_calculator_class
+          from ase.io.formats import ioformats
+
+          import conquest_tools.io.bands
+          import conquest_tools.io.pdos
+          from conquest_tools import ConquestCalculator
+          from conquest_tools.io import parse_conquest_input
+
+          for package in ('PySide6', 'pyqtgraph', 'py3Dmol'):
+              assert importlib.util.find_spec(package) is None, package
+          assert 'conquest_gui' not in sys.modules
+          for name in ('conquest', 'conquest-input', 'conquest-out'):
+              assert ioformats[name].module_name == 'conquest_tools.io', name
+          assert get_calculator_class('conquest') is ConquestCalculator
+          print(f'ASE {ase.__version__}')
+          PY
+      - name: Verify the GUI command explains what is missing
+        working-directory: ${{ runner.temp }}
+        run: |
+          if conquest-gui 2> message.txt; then exit 1; fi
+          cat message.txt
+          grep -q 'which is not installed' message.txt
+      - name: Run the calculator tests
+        run: python -m pytest tests/test_ase_calculator.py tests/test_ase_io.py tests/test_calculator_input_spelling.py tests/test_package_layout.py -q
+
+  build:
+    name: Build distributions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Build and validate wheel and source distribution
+        run: |
+          python -m pip install --upgrade pip build twine
+          python -m build
+          python -m twine check --strict dist/*

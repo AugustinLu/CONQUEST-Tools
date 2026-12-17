@@ -1,0 +1,170 @@
+    ________________________________________________________________________
+                                                                            
+                                    CONQUEST                                
+                                                                            
+                Concurrent Order N QUantum Electronic STructure             
+    ________________________________________________________________________
+                                                                            
+     Conquest lead developers:                                              
+      D.R.Bowler (UCL, NIMS), T.Miyazaki (NIMS), A.Nakata (NIMS),           
+      L. Truflandier (U. Bordeaux)                                          
+                                                                            
+     Developers:                                                            
+      M.Arita (NIMS), J.S.Baker (UCL), V.Brazdova (UCL), R.Choudhury (UCL), 
+      S.Y.Mujahed (UCL), J.T.Poulton (UCL), Z.Raza (NIMS), A.Sena (UCL),    
+      U.Terranova (UCL), L.Tong (UCL), A.Torralba (NIMS)                    
+                                                                            
+     Early development:                                                     
+      I.J.Bush (STFC), C.M.Goringe (Keele), E.H.Hernandez (Keele)           
+                                                                            
+     Original inspiration and project oversight:                            
+      M.J.Gillan (Keele, UCL)                                               
+    ________________________________________________________________________
+
+          Reading ion files
+
+          symbol = Si
+          label = Si                  
+          z =     14.00000
+          zval_int, zval =      4.00000
+          mass =      28.0900000000000    
+          self_energy =      0.00000000000000    
+          lmax_basis, n_orbnl =    1   2
+          lmax_projs, n_pjnl =    2   6
+          XC functional code =      101
+          PSEUDO_TM: i, l,n, ekb =   0  1    5.1689652486000002
+          PSEUDO_TM: i, l,n, ekb =   0  2    0.8298826886000000
+          PSEUDO_TM: i, l,n, ekb =   1  1    2.5712822869999998
+          PSEUDO_TM: i, l,n, ekb =   1  2    0.5783069879000000
+          PSEUDO_TM: i, l,n, ekb =   2  1   -2.4273105545000000
+          PSEUDO_TM: i, l,n, ekb =   2  2   -0.4880968052000000
+
+    Simulation cell dimensions:            10.2612 a0 x            10.2612 a0 x            10.2612 a0
+
+    Simulation cell volume:            1080.428647 a0**3
+
+      Atomic coordinates (a0)
+         Atom         X         Y         Z  Species
+            1    0.0000    0.0000    0.0000        1
+            2    2.5653    2.5653    2.5653        1
+            3    0.0000    5.1306    5.1306        1
+            4    2.5653    7.6959    7.6959        1
+            5    5.1306    0.0000    5.1306        1
+            6    7.6959    2.5653    7.6959        1
+            7    5.1306    5.1306    0.0000        1
+            8    7.6959    7.6959    2.5653        1
+        Number of processor groups for k-point parallelisation:     1
+        Block size (row, col):    32   32
+        Proc grid (row, col):     1    1
+
+        Using Monkhorst-Pack Kpoint mesh
+
+
+
+         Monkhorst-Pack mesh:   4 x   4 x   4
+         Number of k-points:   64
+         Monkhorst-Pack mesh shift:     0.000000   0.000000   0.000000
+          32 symmetry inequivalent Kpoints
+          Value of kT used for smearing:   0.001000Ha
+          Partitioning method:  1
+          Partitioning using Hilbert curves
+          ---------------------------------
+
+          checking if total number of partitions >= number of procs...           PASS
+          checking if number of occupied partitions >= number of procs...           PASS
+          checking if total N atoms in partitions == N atoms in cell...           PASS
+          checking if total N support fns in partitions == N sf in cell...           PASS
+          checking if atoms are correctly assigned to partitions...           PASS
+
+          Detected system type: bulk
+
+
+    This calculation includes non-local pseudopotentials,
+    with a maximum core radius of      7.12043063
+        Matrix S   has range     14.82175191
+        Matrix L   has range      1.00000000
+        Matrix H   has range     14.82175191
+        Matrix AP  has range     14.53130659
+        Matrix LS  has range     15.82175191
+        Matrix LH  has range     15.82175191
+        Matrix LSL has range     16.82175191
+        Matrix SLS has range     30.64350383
+        Matrix T   has range     14.44000000
+        Matrix TS  has range     29.26175191
+        Matrix TH  has range     29.26175191
+        Matrix TL  has range     15.44000000
+        Matrix PA  has range     14.53130659
+        Matrix LT  has range      1.00000000
+        Matrix SL  has range     15.82175191
+        Matrix TT  has range     14.44000000
+        Matrix HL  has range     15.82175191
+        Matrix X   has range      2.00000000
+        Matrix SX  has range      2.00000000
+
+    This job was run on  2026/10/15 at 21:26 +0900
+    Code was compiled on 2026/09/30 at 17:35 +0900
+    Version comment: Git Branch: develop; tag, hash: v1.6-1-g0fb0a448
+
+    Job title: Si8                                                                             
+    Job to be run: static calculation
+
+    Ground state search:
+      Support functions represented with PAO basis
+      1:1 PAO to SF mapping
+      Non-spin-polarised electrons
+      Solving for the K matrix using diagonalisation 
+      Using order  0 Methfessel-Paxton smearing
+
+    Integration grid size:     36 x   36 x   36
+    Integration grid blocks:    4 x    4 x    4
+
+    Integration grid spacing:  0.285 a0 x 0.285 a0 x 0.285 a0
+
+    Number of species:  1
+    --------------------------------------------------------
+    |   #  mass (au)  Charge (e)  SF Rad (a0)  NSF  Label  |
+    --------------------------------------------------------
+    |   1     28.085       4.000        7.411    4  Si     |
+    --------------------------------------------------------
+    Hamann (ONCVPSP) pseudopotential will be used. 
+
+    The calculation will be performed on     1 process
+
+    Using the default matrix multiplication kernel
+
+    The functional used will be GGA PBE96      
+
+
+           radial cut-off to be used is taken to be max PAO cut-off radius for this species:    7.120431
+
+           greatest ang. mom. for making density from PAOs:  1
+    Minimum blocs/proc is      729. Maximum blocs/proc is      729
+    set_atom_dens: In set_atomic_density, electrons :      32.000000000000
+
+    Screened ion int: energy:     -21.810670549449 Ha
+
+          Harris-Foulkes Energy            :       -33.585707940196258 Ha
+          (TS=0 as O(N) or entropic contribution is negligible)
+          DFT Total Energy                 :       -33.604592869923138 Ha
+          Total number of electrons        :        32.000090010725962
+      | Number of electrons      =        32.000090
+      |* band energy as 2Tr[K.H] =       -12.313708878708491 Ha
+      |  screened ion-ion energy =       -21.810670549449135 Ha
+      |  Ha correction           =         0.029051278977808 Ha
+      |  XC correction           =         0.509620208983563 Ha
+      |* Harris-Foulkes energy   =       -33.585707940196258 Ha
+      |* DFT total energy        =       -33.604592869923138 Ha
+      |  estimated accuracy      =         0.018884929726880 Ha
+    get_E_and_F: Change in energy during last step of electronic optimisation:  0.00000E+00
+
+    BIBLIOGRAPHY: Please consider citing the following references in the conquest.bib file
+
+    CONQUEST:         Bowler2002pt, Miyazaki2004, Nakata2020
+    Basis:            Bowler2019
+    DM:               Bowler:2006xr
+    Pseudopotentials: Hamann2013, Bowler2019
+    XC functional:    Perdew1996
+
+    Max total mem use is             63.107 MB
+
+    Total run time was:               0.622 seconds
