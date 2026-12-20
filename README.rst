@@ -2,7 +2,7 @@
 CONQUEST-tools
 ==============
 
-**Version 0.99.1 — released December 20, 2026.**
+**Version 0.99.1 — released December 21, 2026.**
 
 Tools for `CONQUEST <https://github.com/OrderN/CONQUEST-release>`_, the
 large-scale and linear-scaling DFT code: a graphical interface to prepare, run

@@ -6,4 +6,4 @@ metadata was last installed.
 """
 
 __version__ = "0.99.1"
-__release_date__ = "2026-12-20"
+__release_date__ = "2026-12-21"

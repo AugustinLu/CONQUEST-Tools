@@ -50,3 +50,38 @@ def test_a_misspelt_option_is_refused_and_qt_keeps_its_own(name):
                             timeout=120, env={**os.environ, "QT_QPA_PLATFORM": "offscreen"})
     assert result.returncode == 2
     assert result.stderr.strip().endswith("unrecognized arguments: --broadning=1")
+
+
+def test_the_web_engine_files_of_conda_on_windows_are_named(tmp_path, monkeypatch):
+    """The process that draws the 3D view does not find them by itself."""
+    from conquest_gui import _app
+
+    library, pyside = tmp_path / 'Library', tmp_path / 'PySide6'
+    resources = library / 'share' / 'qt6' / 'resources'
+    locales = library / 'share' / 'qt6' / 'translations' / 'qtwebengine_locales'
+    for folder in (pyside, resources, locales, library / 'lib' / 'qt6'):
+        folder.mkdir(parents=True)
+    assert _app.conda_webengine_files(str(tmp_path), str(pyside)) == {}
+
+    (library / 'lib' / 'qt6' / 'QtWebEngineProcess.exe').touch()
+    files = _app.conda_webengine_files(str(tmp_path), str(pyside))
+    assert files == {'QTWEBENGINE_RESOURCES_PATH': str(resources),
+                     'QTWEBENGINE_LOCALES_PATH': str(locales)}
+
+    # The PySide6 of pip has its own, also inside a conda environment.
+    (pyside / 'QtWebEngineProcess.exe').touch()
+    assert _app.conda_webengine_files(str(tmp_path), str(pyside)) == {}
+
+
+def test_the_sandbox_is_never_switched_off_and_a_choice_is_kept():
+    code = ("import os; from conquest_gui import _app; "
+            "_app.conda_webengine_files = lambda: {'QTWEBENGINE_RESOURCES_PATH': 'found', "
+            "'QTWEBENGINE_LOCALES_PATH': 'found'}; _app.application(None, []); "
+            "print([os.environ.get('QTWEBENGINE_' + name) for name in "
+            "('RESOURCES_PATH', 'LOCALES_PATH', 'DISABLE_SANDBOX')])")
+    environment = {name: value for name, value in os.environ.items()
+                   if not name.startswith('QTWEBENGINE_')}
+    environment.update(QT_QPA_PLATFORM='offscreen', QTWEBENGINE_RESOURCES_PATH='chosen')
+    result = subprocess.run([sys.executable, '-c', code], capture_output=True, text=True,
+                            timeout=120, env=environment)
+    assert "['chosen', 'found', None]" in result.stdout, result.stderr

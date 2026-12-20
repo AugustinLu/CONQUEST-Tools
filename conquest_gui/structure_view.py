@@ -11,10 +11,14 @@ import py3Dmol
 from ase import Atoms
 from ase.data import atomic_numbers
 from ase.io import write
+from PySide6.QtCore import Qt
+from PySide6.QtWebEngineCore import QWebEnginePage
 from PySide6.QtWebEngineWidgets import QWebEngineView
 from PySide6.QtWidgets import QLabel, QSizePolicy, QVBoxLayout, QWidget
 
 from conquest_tools.io.structure import cell_and_positions
+
+from ._app import conda_webengine_files
 
 _STYLE = {'sphere': {'radius': 0.5}, 'stick': {'radius': 0.15}}
 
@@ -128,6 +132,21 @@ def page_html(atoms):
            f'{view._make_html()}{_CONTROLS}</div>'
 
 
+def failure_message(status, code):
+    """Why there is no 3D view, once the process that draws it has ended."""
+    message = (f'The 3D view stopped: the web engine of Qt ended ({status.name}, code '
+               f'{code & 0xFFFFFFFF:#x}). Everything else in this window works.')
+    if conda_webengine_files():
+        # Not done for the user: the sandbox protects them, and the page
+        # loads a script from the Internet.
+        message += (
+            '\n\nThis is a known problem of the PySide6 of conda on Windows. Either install '
+            'CONQUEST-tools in an environment where PySide6 comes from pip, or set '
+            'QTWEBENGINE_DISABLE_SANDBOX=1 before starting conquest-gui; this switches off a '
+            'protection of the web engine. See "3D view" in docs/gui_and_viewers.rst.')
+    return message
+
+
 class StructureView(QWidget):
     """Shows one structure, or a message when there is none."""
 
@@ -136,18 +155,32 @@ class StructureView(QWidget):
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         self.label = QLabel('No structure loaded.')
+        self.label.setWordWrap(True)
+        self.label.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         layout.addWidget(self.label)
         self.web_view = None
+        self.failure = None
 
     def show_atoms(self, atoms, preserve_view=False):
+        if self.failure is not None:
+            self.clear(self.failure)
+            return
         if self.web_view is not None:
             self.web_view.page().runJavaScript(update_script(atoms, preserve_view))
             return
         self.label.hide()
         self.web_view = QWebEngineView()
         self.web_view.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
+        self.web_view.page().renderProcessTerminated.connect(self._web_engine_ended)
         self.web_view.setHtml(page_html(atoms))
         self.layout().addWidget(self.web_view)
+
+    def _web_engine_ended(self, status, code):
+        """Say so: the page would stay blank, and so would the next one."""
+        normal = QWebEnginePage.RenderProcessTerminationStatus.NormalTerminationStatus
+        if status != normal and self.web_view is not None:
+            self.failure = failure_message(status, code)
+            self.clear(self.failure)
 
     def clear(self, message='No atomic coordinates loaded.'):
         """Show ``message`` and release the web page.

@@ -10,6 +10,10 @@ No change to any result.
 * ``pip install conquest-tools`` installs the package from PyPI, and the
   ``README`` says so. Its picture and links are full addresses, as the page
   there needs.
+* Windows: with the PySide6 of conda the 3D view stayed blank, and nothing said
+  why. The window now names the error and two ways out, and Qt is told where
+  conda keeps the files of its web engine. The sandbox of that engine is not
+  switched off; see "3D view" in ``docs/gui_and_viewers.rst``.
 * New tests of results that were right but not protected: the k-point weights
   and Fermi levels of the DOS, the k-point weights of the projected DOS, the
   periodicity of the LDOS, the units of the calculator's eigenvalues, and

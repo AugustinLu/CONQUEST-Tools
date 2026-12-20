@@ -65,3 +65,44 @@ def test_loading_a_structure_refits_the_existing_viewer(viewer):
     assert viewer.evaluate('zoomCalls').toInt() == 1
     assert viewer.evaluate('camera').toVariant() != viewer.evaluate(
         'originalView').toVariant()
+
+
+def test_a_crash_of_the_web_engine_is_explained(qtbot, monkeypatch):
+    """The view stayed blank, with nothing to say why."""
+    from PySide6.QtCore import QUrl
+    from PySide6.QtWebEngineCore import QWebEnginePage
+
+    from conquest_gui import structure_view
+
+    monkeypatch.setattr(structure_view, 'page_html', lambda atoms: '<p>a page</p>')
+    view = structure_view.StructureView()
+    qtbot.addWidget(view)
+    view.show_atoms(FRAMES[0])
+    view._web_engine_ended(
+        QWebEnginePage.RenderProcessTerminationStatus.NormalTerminationStatus, 0)
+    assert view.web_view is not None and view.label.isHidden()
+
+    view.web_view.load(QUrl('chrome://crash'))      # ends the process that draws the page
+    qtbot.waitUntil(lambda: view.web_view is None, timeout=30000)
+    assert not view.label.isHidden()
+    assert 'The 3D view stopped' in view.label.text()
+
+    # The next structure, or frame, does not bring the blank page back.
+    view.clear()
+    view.show_atoms(FRAMES[1])
+    assert view.web_view is None and 'The 3D view stopped' in view.label.text()
+
+
+@pytest.mark.parametrize('conda', [False, True])
+def test_the_way_out_is_named_for_conda_on_windows_only(monkeypatch, conda):
+    """Its PySide6 ends with code 0xC0000135, which Qt gives as a negative number."""
+    from PySide6.QtWebEngineCore import QWebEnginePage
+
+    from conquest_gui import structure_view
+
+    monkeypatch.setattr(structure_view, 'conda_webengine_files',
+                        lambda: {'QTWEBENGINE_RESOURCES_PATH': 'x'} if conda else {})
+    message = structure_view.failure_message(
+        QWebEnginePage.RenderProcessTerminationStatus.CrashedTerminationStatus, -1073741515)
+    assert 'CrashedTerminationStatus, code 0xc0000135' in message
+    assert ('QTWEBENGINE_DISABLE_SANDBOX=1' in message) is conda
