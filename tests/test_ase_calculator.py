@@ -216,6 +216,7 @@ def test_normal_lifecycle_and_cache(library, tmp_path, monkeypatch):
         -33.801298024478093 * Hartree
     )
     assert calc.get_eigenvalues().shape == (104,)
+    assert calc.get_eigenvalues()[0] == pytest.approx(-0.6017995 * Hartree)
     assert calc.get_ibz_k_points().shape == (4, 3)
     assert calc.get_k_point_weights().sum() == 1
     assert calc.get_fermi_level() == pytest.approx(-0.17880139914 * Hartree)

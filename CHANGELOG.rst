@@ -2,6 +2,24 @@
 Changelog
 =========
 
+0.99.1
+------
+
+No change to any result.
+
+* ``pip install conquest-tools`` installs the package from PyPI, and the
+  ``README`` says so. Its picture and links are full addresses, as the page
+  there needs.
+* New tests of results that were right but not protected: the k-point weights
+  and Fermi levels of the DOS, the k-point weights of the projected DOS, the
+  periodicity of the LDOS, the units of the calculator's eigenvalues, and
+  forces that belong to an earlier geometry.
+* ``tests/test_engine_derivatives.py`` compares the forces and stress of a real
+  CONQUEST run with differences of its energies. It is optional: it needs
+  CONQUEST.
+* The readers, the physics and the commands are also tested on Windows and
+  macOS.
+
 0.99.0
 ------
 

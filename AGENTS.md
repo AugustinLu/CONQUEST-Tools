@@ -40,7 +40,8 @@ ruff check conquest_tools conquest_gui tests --select F
 
 Check the exit code of pytest, not only its last line. On Linux without a
 display, `xvfb-run -a python -m pytest tests -q` is what CI does. No test runs
-CONQUEST unless `CONQUEST_TOOLS_RUN_ENGINE=1` is set. If you change a window,
+CONQUEST unless `CONQUEST_TOOLS_RUN_ENGINE=1` is set; after a change to how
+forces or stress are read, run `tests/test_engine_derivatives.py` with it. If you change a window,
 open it and look at it: most of its defects are visible and not tested.
 
 ## Rules

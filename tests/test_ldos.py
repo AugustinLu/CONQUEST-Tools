@@ -206,6 +206,16 @@ def test_states_sit_where_their_atoms_are(interface):
     assert profile.total[in_b, column].max() < 1e-6 * profile.total[:, column].max()
 
 
+def test_moving_the_origin_only_rolls_the_map(interface):
+    """The tail of an atom near one end of the cell continues at the other."""
+    data = load_atomic_pdos(str(interface))
+    settings = dict(sigma_z=1.0, n_positions=200)
+    start = compute_ldos(data, 'c', **settings).total
+    for shift in (0.25, 0.5, 0.75):
+        moved = compute_ldos(data, 'c', shift=shift, **settings).total
+        assert moved == pytest.approx(np.roll(start, int(200 * shift), axis=0), abs=1e-9)
+
+
 def test_local_band_edges_follow_the_two_gaps(interface):
     data = load_atomic_pdos(str(interface))
     profile = compute_ldos(data, 'c', sigma_z=1.0, energy_window=(-6, 6))

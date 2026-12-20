@@ -4,15 +4,15 @@ ASE calculator for CONQUEST
 ``conquest_tools`` provides an `ASE <https://ase-lib.org>`_ calculator for
 CONQUEST and the file formats ``conquest``, ``conquest-input`` and
 ``conquest-out``. It works with an unmodified ASE, version 3.23 or later, and
-is installed with the rest of CONQUEST-tools. From a checkout::
+is installed with the rest of CONQUEST-tools::
 
-    python -m pip install .
+    python -m pip install conquest-tools
 
 The calculator itself imports only ASE and NumPy. On a machine where the
 graphical dependencies of the GUI cannot be installed (typically an older
 cluster, where pip finds no PySide6), it can be installed alone::
 
-    python -m pip install --no-deps .
+    python -m pip install --no-deps conquest-tools
     python -m pip install --prefer-binary ase
 
 The ASE interface to CONQUEST was written by J. Kane Shenton, Jack Baker,

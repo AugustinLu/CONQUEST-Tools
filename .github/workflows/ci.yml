@@ -9,7 +9,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  # A run started by hand and the one of a push do not cancel each other.
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -168,6 +169,61 @@ jobs:
           grep -q 'which is not installed' message.txt
       - name: Run the calculator tests
         run: python -m pytest tests/test_ase_calculator.py tests/test_ase_io.py tests/test_calculator_input_spelling.py tests/test_package_layout.py -q
+
+  platforms:
+    name: Readers and commands (${{ matrix.os }})
+    # In a private copy only when started by hand: these runners use up its
+    # free minutes two (Windows) and ten (macOS) times as fast.
+    if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    env:
+      MPLBACKEND: Agg
+      QT_QPA_PLATFORM: offscreen
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install package and test dependencies
+        run: python -m pip install '.[test,symmetry]'
+      - name: Open the windows and run a command outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: |
+          python - <<'PY'
+          from PySide6.QtWidgets import QApplication
+          from ase.io.formats import ioformats
+          from conquest_gui.bands_gui import BandStructureWindow
+          from conquest_gui.pdos_gui import PDOSGUI
+
+          app = QApplication([])
+          windows = [BandStructureWindow(), PDOSGUI()]
+          assert 'conquest' in ioformats
+          PY
+          conquest-input-check "$GITHUB_WORKSPACE/examples/data/si001_slab/Conquest_input"
+      # Not the tests that start programs through a Unix shell, nor those of
+      # the main window, whose 3D view needs a browser engine.
+      - name: Test the readers, the physics and the commands
+        run: |
+          python -m pytest -q tests/test_bands_parser.py tests/test_pdos_parser.py \
+            tests/test_ldos.py tests/test_dos_spin_convention.py tests/test_ase_io.py \
+            tests/test_structure_fractional.py tests/test_structure_xsf.py \
+            tests/test_potential_parser.py tests/test_input_comments.py \
+            tests/test_keyword_spelling.py tests/test_convert_structure.py \
+            tests/test_parser_robustness.py tests/test_cli_entry_points.py \
+            tests/test_package_layout.py \
+            --deselect tests/test_keyword_spelling.py::test_main_window_loads_the_named_structure_and_lists_each_keyword_once
 
   build:
     name: Build distributions
