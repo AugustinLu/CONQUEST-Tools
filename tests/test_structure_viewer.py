@@ -93,6 +93,29 @@ def test_a_crash_of_the_web_engine_is_explained(qtbot, monkeypatch):
     assert view.web_view is None and 'The 3D view stopped' in view.label.text()
 
 
+def test_a_late_crash_of_a_discarded_page_leaves_the_new_one(qtbot, monkeypatch):
+    from PySide6.QtCore import QUrl
+    from PySide6.QtWebEngineWidgets import QWebEngineView
+
+    from conquest_gui import structure_view
+
+    monkeypatch.setattr(structure_view, 'page_html', lambda atoms: '<p>a page</p>')
+    view = structure_view.StructureView()
+    qtbot.addWidget(view)
+    view.show_atoms(FRAMES[0])
+    old = view.web_view
+    old.deleteLater = lambda: None      # as when its deletion is still waiting
+    view.clear()
+    view.show_atoms(FRAMES[1])
+    new = view.web_view
+
+    with qtbot.waitSignal(old.page().renderProcessTerminated, timeout=30000):
+        old.load(QUrl('chrome://crash'))
+    assert view.web_view is new and view.failure is None
+    view.clear()
+    QWebEngineView.deleteLater(old)
+
+
 @pytest.mark.parametrize('conda', [False, True])
 def test_the_way_out_is_named_for_conda_on_windows_only(monkeypatch, conda):
     """Its PySide6 ends with code 0xC0000135, which Qt gives as a negative number."""
@@ -102,7 +125,14 @@ def test_the_way_out_is_named_for_conda_on_windows_only(monkeypatch, conda):
 
     monkeypatch.setattr(structure_view, 'conda_webengine_files',
                         lambda: {'QTWEBENGINE_RESOURCES_PATH': 'x'} if conda else {})
-    message = structure_view.failure_message(
-        QWebEnginePage.RenderProcessTerminationStatus.CrashedTerminationStatus, -1073741515)
+    monkeypatch.delenv('QTWEBENGINE_DISABLE_SANDBOX', raising=False)
+    crash = QWebEnginePage.RenderProcessTerminationStatus.CrashedTerminationStatus, -1073741515
+    message = structure_view.failure_message(*crash)
     assert 'CrashedTerminationStatus, code 0xc0000135' in message
     assert ('QTWEBENGINE_DISABLE_SANDBOX=1' in message) is conda
+
+    # No use in advising what is already done.
+    monkeypatch.setenv('QTWEBENGINE_DISABLE_SANDBOX', '1')
+    message = structure_view.failure_message(*crash)
+    assert 'QTWEBENGINE_DISABLE_SANDBOX' not in message
+    assert ('PySide6 comes from pip' in message) is conda

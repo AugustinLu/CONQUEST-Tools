@@ -216,11 +216,13 @@ Results and validation
 The calculator reads its configured ``IO.OutputFile`` for full stress and
 free energy, and ``Conquest_out_ase`` for complete forces and bands. It checks
 normal completion, reported SCF convergence, matching energies, and atom
-counts. Existing outputs for the invocation are removed before execution,
-because Fortran can otherwise leave trailing bytes in old files. Diagnostic
+counts. Existing outputs for the invocation are renamed to ``*.previous``
+before execution, because Fortran can otherwise leave trailing bytes in old
+files, and deleted once CONQUEST has written its new output. Diagnostic
 bytes decode with replacement; invalid numeric fields, truncated tables,
 and incompatible output files raise errors. A missing free-energy value
-is not replaced with the total energy.
+is not replaced with the total energy, except in an order-N run, which has no
+electronic entropy.
 
 ASE stress order is ``[xx, yy, zz, yz, xz, xy]`` in eV/Angstrom cubed.
 CONQUEST's printed GPa stress has the same sign: positive tensile stress,

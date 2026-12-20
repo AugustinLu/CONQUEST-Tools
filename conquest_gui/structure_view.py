@@ -6,6 +6,7 @@ connection; everything else in the window works without one.
 
 import io
 import json
+import os
 
 import py3Dmol
 from ase import Atoms
@@ -140,10 +141,14 @@ def failure_message(status, code):
         # Not done for the user: the sandbox protects them, and the page
         # loads a script from the Internet.
         message += (
-            '\n\nThis is a known problem of the PySide6 of conda on Windows. Either install '
-            'CONQUEST-tools in an environment where PySide6 comes from pip, or set '
-            'QTWEBENGINE_DISABLE_SANDBOX=1 before starting conquest-gui; this switches off a '
-            'protection of the web engine. See "3D view" in docs/gui_and_viewers.rst.')
+            '\n\nThis is a known problem of the PySide6 of conda on Windows. Install '
+            'CONQUEST-tools in an environment where PySide6 comes from pip')
+        if not os.environ.get('QTWEBENGINE_DISABLE_SANDBOX'):
+            message += (
+                ', or set QTWEBENGINE_DISABLE_SANDBOX=1 before starting conquest-gui; this '
+                'switches off a protection of the web engine')
+        message += ('. See "3D view" in https://github.com/AugustinLu/CONQUEST-Tools/blob/main/'
+                    'docs/gui_and_viewers.rst')
     return message
 
 
@@ -189,6 +194,9 @@ class StructureView(QWidget):
         at exit and can crash on the way out.
         """
         if self.web_view is not None:
+            # Deleted later: until then its process can still end, which is
+            # no failure of the view that replaces it.
+            self.web_view.page().renderProcessTerminated.disconnect(self._web_engine_ended)
             self.web_view.deleteLater()
             self.web_view = None
         self.label.setText(message)

@@ -60,6 +60,8 @@ affected. There are two ways out:
       set QTWEBENGINE_DISABLE_SANDBOX=1
       conquest-gui
 
+  In PowerShell the first line is ``$env:QTWEBENGINE_DISABLE_SANDBOX = "1"``.
+
 PDOS Viewer
 ===========
 
