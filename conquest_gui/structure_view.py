@@ -135,7 +135,10 @@ def page_html(atoms):
 
 def failure_message(status, code):
     """Why there is no 3D view, once the process that draws it has ended."""
-    message = (f'The 3D view stopped: the web engine of Qt ended ({status.name}, code '
+    name = status.name
+    if isinstance(name, bytes):     # as PySide6 6.2 gives it
+        name = name.decode()
+    message = (f'The 3D view stopped: the web engine of Qt ended ({name}, code '
                f'{code & 0xFFFFFFFF:#x}). Everything else in this window works.')
     if conda_webengine_files():
         # Not done for the user: the sandbox protects them, and the page

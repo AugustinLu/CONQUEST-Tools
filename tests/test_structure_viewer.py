@@ -1,4 +1,7 @@
 """Camera stability when a trajectory replaces the displayed atomic model."""
+import os
+import signal
+
 import pytest
 from ase import Atoms
 from PySide6.QtQml import QJSEngine
@@ -67,9 +70,22 @@ def test_loading_a_structure_refits_the_existing_viewer(viewer):
         'originalView').toVariant()
 
 
+def end_page_process(qtbot, page):
+    """Ends the process that draws the page, as a crash does.
+
+    On Linux with recent Qt, the process asked to crash by chrome://crash
+    stays alive, so it is killed instead where Qt gives its number.
+    """
+    if not hasattr(page, 'renderProcessPid'):
+        from PySide6.QtCore import QUrl
+        page.load(QUrl('chrome://crash'))
+        return
+    qtbot.waitUntil(lambda: page.renderProcessPid() > 0, timeout=30000)
+    os.kill(page.renderProcessPid(), getattr(signal, 'SIGKILL', signal.SIGTERM))
+
+
 def test_a_crash_of_the_web_engine_is_explained(qtbot, monkeypatch):
     """The view stayed blank, with nothing to say why."""
-    from PySide6.QtCore import QUrl
     from PySide6.QtWebEngineCore import QWebEnginePage
 
     from conquest_gui import structure_view
@@ -82,7 +98,7 @@ def test_a_crash_of_the_web_engine_is_explained(qtbot, monkeypatch):
         QWebEnginePage.RenderProcessTerminationStatus.NormalTerminationStatus, 0)
     assert view.web_view is not None and view.label.isHidden()
 
-    view.web_view.load(QUrl('chrome://crash'))      # ends the process that draws the page
+    end_page_process(qtbot, view.web_view.page())
     qtbot.waitUntil(lambda: view.web_view is None, timeout=30000)
     assert not view.label.isHidden()
     assert 'The 3D view stopped' in view.label.text()
@@ -94,7 +110,6 @@ def test_a_crash_of_the_web_engine_is_explained(qtbot, monkeypatch):
 
 
 def test_a_late_crash_of_a_discarded_page_leaves_the_new_one(qtbot, monkeypatch):
-    from PySide6.QtCore import QUrl
     from PySide6.QtWebEngineWidgets import QWebEngineView
 
     from conquest_gui import structure_view
@@ -108,9 +123,12 @@ def test_a_late_crash_of_a_discarded_page_leaves_the_new_one(qtbot, monkeypatch)
     view.clear()
     view.show_atoms(FRAMES[1])
     new = view.web_view
+    if hasattr(old.page(), 'renderProcessPid'):
+        qtbot.waitUntil(lambda: new.page().renderProcessPid() > 0, timeout=30000)
+        assert old.page().renderProcessPid() != new.page().renderProcessPid()
 
     with qtbot.waitSignal(old.page().renderProcessTerminated, timeout=30000):
-        old.load(QUrl('chrome://crash'))
+        end_page_process(qtbot, old.page())
     assert view.web_view is new and view.failure is None
     view.clear()
     QWebEngineView.deleteLater(old)
@@ -130,6 +148,11 @@ def test_the_way_out_is_named_for_conda_on_windows_only(monkeypatch, conda):
     message = structure_view.failure_message(*crash)
     assert 'CrashedTerminationStatus, code 0xc0000135' in message
     assert ('QTWEBENGINE_DISABLE_SANDBOX=1' in message) is conda
+
+    # PySide6 6.2 gives the name as bytes.
+    class Status:
+        name = b'CrashedTerminationStatus'
+    assert 'CrashedTerminationStatus, code' in structure_view.failure_message(Status, 1)
 
     # No use in advising what is already done.
     monkeypatch.setenv('QTWEBENGINE_DISABLE_SANDBOX', '1')
