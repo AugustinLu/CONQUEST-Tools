@@ -7,3 +7,6 @@ dist/
 .ipynb_checkpoints/
 .venv/
 .DS_Store
+.env
+*.pem
+config.json

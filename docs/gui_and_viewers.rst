@@ -37,9 +37,30 @@ and stress of a relaxation, or the energies, temperature and pressure of an MD
 run from ``md.stats``. It stops polling when the output says the run has
 finished or stopped with an error.
 
+3D view
+-------
+
 The 3D views use `3Dmol.js <https://3dmol.csb.pitt.edu>`_, which the window
 loads from the internet. Without a connection the rest of the GUI works and
 the structure panel stays empty. The structure itself is not sent anywhere.
+
+When the web engine of Qt that draws the view ends with an error, the panel
+says so. On Windows this happens with the PySide6 of conda (reported for
+6.9.2 of conda-forge, code ``0xc0000135``), and the other windows are not
+affected. There are two ways out:
+
+* Use PySide6 from pip, in an environment of its own. This is the better one.
+  On the machine of the report, a web page with 3D graphics worked with
+  PySide6 6.12.1 from pip.
+* Set ``QTWEBENGINE_DISABLE_SANDBOX=1`` before starting the window. This
+  switches off the sandbox, which limits what a web page can do to the
+  computer, and the page loads its script from the internet.
+  CONQUEST-tools therefore does not set it for you. In a command prompt::
+
+      set QTWEBENGINE_DISABLE_SANDBOX=1
+      conquest-gui
+
+  In PowerShell the first line is ``$env:QTWEBENGINE_DISABLE_SANDBOX = "1"``.
 
 PDOS Viewer
 ===========

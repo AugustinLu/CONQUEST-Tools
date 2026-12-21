@@ -5,5 +5,5 @@ bars show it, so they always match the code being run rather than whatever
 metadata was last installed.
 """
 
-__version__ = "0.99.0"
-__release_date__ = "2026-12-15"
+__version__ = "0.99.1"
+__release_date__ = "2026-12-21"

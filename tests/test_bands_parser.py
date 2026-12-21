@@ -1159,7 +1159,7 @@ def test_an_incomplete_state_is_not_projected(damage):
 def test_a_missing_ion_file_is_named_and_the_bands_still_load(tmp_path):
     for name in os.listdir(SI_CUBIC):
         if name not in ('Si.ion', 'README.md'):
-            os.symlink(os.path.join(SI_CUBIC, name), tmp_path / name)
+            shutil.copy(os.path.join(SI_CUBIC, name), tmp_path / name)
     bands = load_band_structure(str(tmp_path))
     assert bands.n_bands == 72 and not bands.has_projections
     assert 'ion file of Si' in bands.projection_error

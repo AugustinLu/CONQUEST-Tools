@@ -71,6 +71,19 @@ def test_last_consistent_record():
     assert result['energy'] == -2 * Hartree
     assert result['free_energy'] == -2.01 * Hartree
     assert np.allclose(result['stress'] / GPa, [10, 5, 9, 7, 5, 3])
+    # Without a title over the table, the units are CONQUEST's defaults.
+    assert result['forces'][0, 0] == pytest.approx(0.01 * Hartree / Bohr)
+
+
+def test_forces_of_an_earlier_geometry_are_not_the_last_ones():
+    last = 'Free Energy as E-TS = -2.01 Ha\nDFT total energy = -2 Ha\n'
+    text = record(-1, 1) + last
+    result = read_conquest_results(StringIO(text), require_forces=False)
+    assert result['energy'] == -2 * Hartree
+    assert 'forces' not in result
+    assert 'stress' not in result
+    with pytest.raises(conquest_err, match='forces'):
+        read_conquest_results(StringIO(text))
 
 
 @pytest.mark.parametrize(

@@ -4,15 +4,15 @@ ASE calculator for CONQUEST
 ``conquest_tools`` provides an `ASE <https://ase-lib.org>`_ calculator for
 CONQUEST and the file formats ``conquest``, ``conquest-input`` and
 ``conquest-out``. It works with an unmodified ASE, version 3.23 or later, and
-is installed with the rest of CONQUEST-tools. From a checkout::
+is installed with the rest of CONQUEST-tools::
 
-    python -m pip install .
+    python -m pip install conquest-tools
 
 The calculator itself imports only ASE and NumPy. On a machine where the
 graphical dependencies of the GUI cannot be installed (typically an older
 cluster, where pip finds no PySide6), it can be installed alone::
 
-    python -m pip install --no-deps .
+    python -m pip install --no-deps conquest-tools
     python -m pip install --prefer-binary ase
 
 The ASE interface to CONQUEST was written by J. Kane Shenton, Jack Baker,
@@ -216,11 +216,13 @@ Results and validation
 The calculator reads its configured ``IO.OutputFile`` for full stress and
 free energy, and ``Conquest_out_ase`` for complete forces and bands. It checks
 normal completion, reported SCF convergence, matching energies, and atom
-counts. Existing outputs for the invocation are removed before execution,
-because Fortran can otherwise leave trailing bytes in old files. Diagnostic
+counts. Existing outputs for the invocation are renamed to ``*.previous``
+before execution, because Fortran can otherwise leave trailing bytes in old
+files, and deleted once CONQUEST has written its new output. Diagnostic
 bytes decode with replacement; invalid numeric fields, truncated tables,
 and incompatible output files raise errors. A missing free-energy value
-is not replaced with the total energy.
+is not replaced with the total energy, except in an order-N run, which has no
+electronic entropy.
 
 ASE stress order is ``[xx, yy, zz, yz, xz, xy]`` in eV/Angstrom cubed.
 CONQUEST's printed GPa stress has the same sign: positive tensile stress,

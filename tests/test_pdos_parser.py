@@ -415,3 +415,59 @@ def test_a_band_path_listed_by_the_calculator_is_known_as_one(tmp_path):
                           ((2, 2, 2), False)):
         (tmp_path / 'Conquest_input').write_text(write_kpoints(atoms, kpts))
         assert uses_kpoint_path(str(tmp_path)) is is_path
+
+
+def test_eigenvalue_dos_weighs_k_points_and_shifts_each_spin_to_its_fermi_level(tmp_path):
+    """Two bands at two k-points of weight 0.25 and 0.75, and two Fermi levels."""
+    states = {1: [(0.25, [-0.5, -0.1]), (0.75, [-0.4, 0.0])],
+              2: [(0.25, [-0.3, 0.1]), (0.75, [-0.2, 0.2])]}
+    fermi = {1: -0.2, 2: 0.15}
+    lines = ['#        2 eigenvalues      2 kpoints',
+             '# Ef: %16.10f %16.10f' % (fermi[1], fermi[2]),
+             '# Format: nk kx ky kz weight, followed by eigenvalues']
+    for spin in (1, 2):
+        for k, (weight, energies) in enumerate(states[spin], start=1):
+            lines.append('%6d%12.5f%12.5f%12.5f%17.10f' % (k, 0.1 * k, 0.0, 0.0, weight))
+            lines += ['%6d%18.10f' % row for row in enumerate(energies, start=1)]
+    path = tmp_path / 'eigenvalues.dat'
+    path.write_text('\n'.join(lines) + '\n')
+
+    dos = parse_eigenvalues_file(str(path))
+
+    for spin in (1, 2):
+        energy, total = dos[spin]['energy'], dos[spin]['total']
+        step = energy[1] - energy[0]
+        assert dos[spin]['fermi_level'] == pytest.approx(fermi[spin] * HARTREE_TO_EV)
+        for weight, energies in states[spin]:
+            for value in energies:
+                expected = (value - fermi[spin]) * HARTREE_TO_EV
+                near = abs(energy - expected) < 0.1
+                assert total[near].sum() * step == pytest.approx(weight)
+
+
+def test_projected_dos_weighs_k_points(tmp_path):
+    """The weights of the Si run, all equal in the file, are made unequal here."""
+    from conquest_tools.io.bands import load_band_structure
+    from conquest_tools.io.pdos import pdos_from_wavefunctions
+
+    run = tmp_path / 'si'
+    shutil.copytree(SI_CUBIC, run)
+    lines, count = (run / 'eigenvalues.dat').read_text().splitlines(), 0
+    for index, line in enumerate(lines):
+        fields = line.split()
+        if not line.startswith('#') and len(fields) == 5:
+            count += 1
+            lines[index] = ' '.join(fields[:4] + ['%.10f' % count])
+    (run / 'eigenvalues.dat').write_text('\n'.join(lines) + '\n')
+    weights = np.arange(1, count + 1) / (count * (count + 1) / 2)
+
+    _, pdos = pdos_from_wavefunctions(str(run))
+
+    bands = load_band_structure(str(run))
+    of_atom = np.nan_to_num(bands.cube(0))[:, :, 0].sum(axis=2)
+    expected = 2 * (weights[:, None] * of_atom).sum()
+    equal = 2 * of_atom.sum() / count
+    curve = pdos[1][1]
+    states = curve['total'].sum() * (curve['energy'][1] - curve['energy'][0])
+    assert abs(expected - equal) > 1e-3     # or this would test nothing
+    assert states == pytest.approx(expected, abs=1e-6)

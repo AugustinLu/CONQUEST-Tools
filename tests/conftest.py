@@ -20,7 +20,9 @@ def conquest_factory():
     from conquest_tools import Conquest
 
     if 'conquest' not in cfg.parser:
-        pytest.skip('no [conquest] section in the ASE configuration')
+        # Asked for and not possible: a skip would look like a success.
+        pytest.fail('CONQUEST_TOOLS_RUN_ENGINE=1 needs a [conquest] section in the '
+                    'ASE configuration')
 
     class Factory:
         def calc(self, **kwargs):
